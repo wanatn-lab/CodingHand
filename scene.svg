@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#72dbff"/><stop offset=".63" stop-color="#e2fcff"/></linearGradient>
+<linearGradient id="hill" x2="0" y2="1"><stop stop-color="#7adfbb"/><stop offset="1" stop-color="#28b99e"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#5de1e9"/><stop offset="1" stop-color="#18b8d2"/></linearGradient>
+<path id="cloud" fill="#fff" d="M0 0Q-8-38 45-35C50-94 145-111 166-46Q221-68 233-22Q287-23 277 0Z"/>
+<g id="bush"><path fill="#108a86" d="M0 0V-300Q65-265 62-145Q125-278 167-248Q200-216 115-97Q265-193 298-157Q331-115 202-51Q393-92 429 0Z"/><path fill="#18bf91" d="M0-249Q80-192 66-67Q147-201 179-173Q212-149 131-59Q301-153 319-101Q336-67 216-20Q368-60 401 0H0Z"/><path fill="#83e56e" d="M2-158Q54-150 65-35Q163-154 183-105Q184-75 107-25Q199-78 238 0H0Z"/>
+<g transform="translate(53 -77)" fill="#fffaf1"><circle cy="-14" r="11"/><circle cx="14" cy="-4" r="11"/><circle cx="-14" cy="-4" r="11"/><circle cx="-9" cy="12" r="11"/><circle cx="9" cy="12" r="11"/><circle r="9" fill="#ffbe29"/></g></g>
+<pattern id="waves" width="235" height="69" patternUnits="userSpaceOnUse"><path stroke="#b3fbff" opacity=".65" stroke-width="6" stroke-linecap="round" d="M10 14h39m12 0h6m60 37h63"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1440v900H0z"/>
+<g opacity=".94"><use href="#cloud" x="-46" y="238"/><use href="#cloud" x="1175" y="198"/><use href="#cloud" transform="translate(835 158) scale(.52)"/><use href="#cloud" transform="translate(317 124) scale(.48)"/></g>
+<path fill="#a1e6da" d="M0 520Q132 210 263 453Q403 320 611 483Q806 151 978 447Q1108 239 1286 434Q1390 279 1440 361V630H0Z"/>
+<path fill="url(#hill)" d="M0 342Q97 387 145 526Q223 382 351 553Q520 440 743 579Q1003 300 1145 537Q1208 343 1300 430Q1377 282 1440 268V604H0Z"/>
+<path fill="url(#water)" d="M0 592H1440V900H0z"/><path fill="url(#waves)" d="M0 592H1440V900H0z"/>
+<use href="#bush" y="900"/><use href="#bush" transform="translate(1440 900) scale(-1.12 1.15)"/>
+</svg>

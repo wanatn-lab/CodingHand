@@ -1,0 +1,125 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kaju Code • คาจูผจญภัย</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;color:#204661;background:#81deff url(SCENE) center/100% 100% fixed no-repeat;font:bold clamp(16px,1.65vw,24px) "Noto Sans Thai",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit;display:inline-flex;align-items:center;justify-content:center;border:0;background:#fffdf2;border-radius:18px;box-shadow:0 5px var(--edge,#b3d6de),0 8px 0 #1440661a;transition:transform .1s;padding:0}
+button:active{transform:translateY(4px);box-shadow:none}
+button:disabled{opacity:.52;cursor:default}
+svg,img{display:block;width:100%;height:100%;overflow:visible}
+button svg{width:56%;height:56%}
+header,main,.row{display:flex;align-items:center;justify-content:space-between}
+header,main{width:min(92vw,130vh,1320px);margin:auto}
+header{height:15vh;min-height:78px}
+.logo{display:flex;align-items:center;font:1000 clamp(26px,4vw,64px)/1 "Arial Rounded MT Bold",sans-serif;letter-spacing:-.065em;transform:rotate(-4deg);color:#ffce39;-webkit-text-stroke:.15em #184968;paint-order:stroke fill;text-shadow:0 .1em #184968}
+.logo b{color:white;margin-left:.14em}
+.logo img{height:1.32em;width:auto;margin-right:.1em}
+.row{gap:.6em}
+.icon{width:2.35em;height:2.35em;border-radius:50%}
+#choose{padding:.42em .95em;gap:.55em;border-radius:2em}
+#choose svg,.label svg{width:1.1em;height:1.1em}
+main{min-height:78vh}
+section{width:55%;text-align:center}
+.mission{display:inline-flex;align-items:center;justify-content:center;gap:.4em;margin-bottom:.85em;background:#185779;color:white;border-radius:3em;padding:.35em 1em;box-shadow:0 4px #173d5650}
+.mission svg{width:1.3em;height:1.3em}
+#board{position:relative;display:grid;aspect-ratio:5/4;border:clamp(6px,1vw,15px) solid #91d844;border-radius:7%;background:#79c53f;box-shadow:0 5px #60ad38,0 15px #ae6339,0 23px #804329,0 34px 0 #10668038, inset 0 0 0 3px #70b33b}
+.cell{margin:2%;border-radius:19%;background:linear-gradient(#d9fa8a,#b5ed70);box-shadow:0 3px #87c84a,inset 0 3px #efffbc88;display:grid;place-items:center;position:relative}
+.cell:nth-child(even){background:linear-gradient(#c6f47a,#a6e761)}
+.cell svg{position:absolute;width:80%;height:80%}
+.cell .grass{width:23%;height:23%;opacity:.48}
+.cell .star{width:68%;height:68%;animation:bob 2s infinite ease-in-out;filter:drop-shadow(0 4px 0 #b2852640)}
+#hero{position:absolute;z-index:2;transition:left .32s,top .32s;filter:drop-shadow(0 5px 0 #214a502e);pointer-events:none}
+#hero img{animation:bob 2.4s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-5%)}}
+aside,article{background:#fffcf0;border:5px solid white;box-shadow:0 7px #e6d9b7,0 15px 0 #12678335;border-radius:1.55em;padding:1.12em;width:40%}
+.label{display:flex;align-items:center;gap:.4em;font-size:1.08em}
+.small{font-size:.78em;color:#608196}
+#queue,.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.32em}
+#queue{margin:.6em 0 .8em}
+.slot{aspect-ratio:1;border-radius:25%;border:2px dashed #c3d9db;background:#eaf3f1;display:grid;place-items:center;color:#86a6ad;font-size:.8em}
+.full{border:none;color:white;font-weight:900;box-shadow:inset 0 -4px var(--edge)}
+.active{outline:4px solid #ffb218}
+.bad{outline:4px solid #f54c58}
+#tools{justify-content:flex-end;gap:.8em}
+#tools button{gap:.25em;font-size:.8em;background:none;box-shadow:none}
+#tools svg{width:1.28em;height:1.28em}
+hr{border:0;border-top:2px dashed #e6dfcc;margin:.75em 0}
+#dirs{margin:.55em 0 1em;gap:.55em}
+#dirs button{flex:1;aspect-ratio:1.18;color:white;border-radius:.85em}
+.L{background:#9976f6;--edge:#7049c9}
+.U{background:#39b4ff;--edge:#1980d4}
+.D{background:#ff9060;--edge:#df5c37}
+.R{background:#16c9bf;--edge:#089d98}
+.loop{background:#e45eac;--edge:#b03a80;color:white}
+.go{width:100%;background:linear-gradient(#88e547,#5dcc2d);--edge:#36a029;color:white;text-shadow:0 2px #359726;font-size:1.22em;gap:.4em;padding:.36em}
+.go svg{width:1em;height:1em}
+#loops{margin-bottom:.85em;display:flex;gap:.4em}
+#loops:empty{display:none}
+#loops button{flex:1;font-size:.84em;padding:.28em}
+#overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#09345388}
+#overlay[hidden]{display:none}
+article{width:min(92vw,520px);max-height:90vh;overflow:auto;text-align:center;font-size:clamp(16px,2vw,21px);padding-bottom:1.6em}
+article img{width:110px;height:110px;margin:auto}
+h2,p{margin:.5em 0}
+.grid button{aspect-ratio:1;border-radius:.6em}
+.done{background:#b1ed72;--edge:#7ac039}
+#hint{color:#9e6615;background:#ffecaa;box-shadow:0 4px #f0c667;border-radius:2em;font-size:.75em;padding:.35em .72em}
+@media(max-aspect-ratio: 11/10){
+body{font-size:clamp(16px,3.8vw,21px)}
+header,main{width:min(94vw,57vh,580px)}
+header{min-height:62px;height:9vh}
+main{flex-direction:column;justify-content:center;gap:32px;padding-bottom:20px}
+section,aside{width:100%}
+aside{padding:.78em;border-width:3px}
+.logo{font-size:6vw}.logo img{display:none}
+#choose{padding:.36em .65em}
+header .row{gap:.4em}
+.mission{margin-bottom:.6em}
+#board{box-shadow:0 4px #60ad38,0 11px #ae6339,0 16px #804329,0 22px #10668038}
+#queue{margin:.4em 0;gap:.25em}
+.slot{aspect-ratio:1.35}
+hr{margin:.4em 0}
+#dirs{margin:.4em 0 .8em}
+#dirs button{aspect-ratio:1.6}
+}
+@media(min-aspect-ratio: 11/10) and (max-height:620px){
+body{font-size:3.4vh}
+header{min-height:0;height:14vh}
+main,header{width:min(94vw,148vh)}
+section{width:52%}aside{width:44%;padding:.65em}
+#dirs button{aspect-ratio:1.58}
+.slot{aspect-ratio:1.35}
+hr{margin:.45em 0}
+.logo{font-size:6vh}
+}
+
+@media(max-aspect-ratio:11/10){
+#board{width:min(100%,49vh);margin:auto}
+main{gap:27px}
+#loops button{min-height:40px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:780px){
+header{min-height:49px}
+body{font-size:15px}
+#board{width:min(100%,45vh)}
+aside{padding:.48em}
+.mission{margin-bottom:.32em}
+#dirs button{aspect-ratio:1.8}
+#dirs{margin:.25em 0 .65em}
+#loops{margin-bottom:.6em}
+#queue{margin:.27em 0}
+hr{margin:.23em 0}
+main{gap:23px;padding-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){#hero img,.cell .star{animation:none}}
+</style>
+<header><div class="logo"><img src="HERO">Kaju<b>Code</b></div><button id="choose"></button><div class="row"><button id="sound" class="icon" aria-label="เสียง"></button><button id="help" class="icon" aria-label="วิธีเล่น">?</button></div></header>
+<main><section><div class="mission" id="msg" aria-live="polite"></div><div id="board"></div></section>
+<aside><div class="row"><div class="label" id="program"></div><span class="small" id="count"></span></div><div id="queue"></div>
+<div class="row" id="tools"><button id="undo"></button><button id="clear"></button></div><hr>
+<div class="row"><div class="label">เลือกทิศทาง</div><button id="hint">ขอคำใบ้</button></div>
+<div class="row" id="dirs"></div><div id="loops"></div><button class="go" id="run"></button></aside></main>
+<div id="overlay" hidden><article id="dialog"></article></div>
+<script>ENGINE
+GAME
+</script></html>
