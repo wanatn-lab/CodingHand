@@ -1,0 +1,59 @@
+.pet{display:inline-block;position:relative;width:100%;height:100%;pointer-events:none;container-type:inline-size}
+.pet svg{display:block;width:100%;height:100%}
+.pet i{position:absolute;line-height:1;font-style:normal;font-size:30px;font-size:30cqw}
+.pet .hat{left:27%;top:-22%;font-size:50cqw}
+.pet .eyes{top:16%;left:32%;font-size:52cqw}
+.pet .body{left:33%;top:57%;font-size:43cqw}
+.pet .pattern{left:41%;top:70%;font-size:21cqw}
+#hero .pet{scale:var(--size);transform-origin:center bottom;animation:bob 2.3s infinite}
+#hero.hello .pet{animation:arrive .85s ease-out}
+#hero.curious .pet{transform:rotate(-16deg);animation:none}
+#hero.angry .pet{animation:grr .22s 3}
+#hero.angry:after{background:none;content:'❔';clip-path:none;top:-24%;left:64%;font-size:1.3em}
+.happy{height:110px;animation:hop .65s 2}
+.happy:after{display:none}
+.happy em,#pat.jump:after{position:absolute;left:61%;top:45%;font:normal 36px sans-serif;animation:burst .93s 2 both}
+#pat.jump:after{content:'💕'}
+body[data-power="3"] .happy:after,body[data-power="4"] .happy:after,body[data-power="6"] .happy:after,body[data-power="7"] .happy:after{display:block}
+.happy.evolve{animation:transformPet 1.3s both}
+#program{box-shadow:none;background:#e6f7f7;padding:0 .45em;border-radius:1em;height:1.7em;font-size:.92em}
+#program progress{width:3em}
+#egg,.arrival,#dialog>.pet{display:block;width:135px;height:135px;margin:12px auto 24px;box-shadow:none}
+#egg svg{animation:wiggle 1.3s infinite}
+.arrival{animation:arrive .75s}
+#nickname{user-select:text;width:95%;font:inherit;padding:.5em;border:2px solid #56b8c3;border-radius:14px;text-align:center;color:inherit}
+.choices,#catalog,#draw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}
+.choices:has(>button:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.choices button,#rename,#rest{min-height:44px;font-size:.86em;background-color:#def4f8}
+#rename{padding:0 1em;max-width:72%;overflow-wrap:anywhere}
+#rest{width:100%;margin-bottom:16px}
+#catalog{grid-template-columns:repeat(4,1fr)}
+#catalog button{font-size:1.55em;flex-direction:column;min-height:62px;background-color:#fff0cd;--edge:#eebd68}
+#catalog small{font-size:13px}
+#catalog .done,.choices .done{background:#bced89;--edge:#80c745}
+#draw{grid-template-columns:repeat(5,1fr);gap:8px}
+#draw button{aspect-ratio:1;border-radius:12px;background:#bce8fa}
+#draw button.done{background:#b0ed79;opacity:1}
+#draw button:disabled:not(.done){background:#c7d3da}
+.island{position:relative;margin:16px 0 6px;height:148px;background:radial-gradient(ellipse 55% 24% at 50% 78%,#bcf881 80%,#75c65c 82% 91%,#ffdd83 92% 99%,transparent 100%),linear-gradient(#88dcff,#ddfaff 65%,#55d6eb 66%);border-radius:22px}
+.island>span,.island>b{position:absolute;bottom:22%;left:7%;font-size:48px}
+.island>span+span{left:auto;right:3%;bottom:27%}
+.island>b{left:auto;right:16%;bottom:12%;font-size:35px;pointer-events:none}
+#pat{position:absolute;left:50%;margin-left:-57px;bottom:10%;width:114px;height:114px;background:none;box-shadow:none}
+#pat.jump{animation:hop .6s}
+.shadowPet{width:46px;height:46px;filter:brightness(0) opacity(.64)}
+.rank{font-size:.85em}
+.rank progress{width:24%;accent-color:#54c15a}
+#dialog:has(.island){padding:.75em 1em 1.35em}
+#dialog:has(.island)>.row:first-child{float:right;margin-left:10px}
+@keyframes arrive{0%{transform:translateX(-75%) scale(.45)}70%{transform:translateY(-12%)}}
+@keyframes wiggle{35%{transform:rotate(-9deg)}55%{transform:rotate(9deg)}}
+@keyframes hop{45%{transform:translateY(-19px) rotate(6deg)}}
+@keyframes transformPet{0%{transform:scale(.5);filter:brightness(1.5)}60%{transform:scale(1.25);filter:drop-shadow(0 0 14px gold)}}
+@keyframes burst{0%,100%{opacity:0}10%{opacity:1;transform:scale(.4)}75%{opacity:1;transform:translate(125%,-90%) scale(1.25)}}
+body[data-power="3"] .happy:after{background:radial-gradient(ellipse at left,#fff6ae,#ffb525 48%,#fa4933);height:30%;clip-path:polygon(0 50%,70% 0,55% 32%,100% 20%,76% 55%,100% 90%,50% 72%,63% 100%);box-shadow:none}
+body[data-power="4"] .happy:after{background:#ffd232;height:31%;clip-path:polygon(0 50%,58% 8%,48% 42%,100% 20%,32% 100%,40% 64%)}
+#program{position:relative;min-height:32px}
+.bonus{position:absolute;left:45%;top:-100%;background:#ffed90;color:#8d5100;padding:3px 10px;border-radius:15px;animation:reward 1.3s forwards;pointer-events:none}
+@keyframes reward{to{transform:translateY(-20px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bonus{display:none}*,:before,:after{animation:none!important;transition:none!important}}

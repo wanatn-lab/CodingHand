@@ -18,6 +18,6 @@ if [ -z "${KEYSTORE:-}" ]; then
  KEYSTORE="$out/test.jks"
  keytool -genkeypair -keystore "$KEYSTORE" -storepass:env STOREPASS -alias kaju -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Kaju Code Test"
 fi
-apksigner sign --ks "$KEYSTORE" --ks-pass env:STOREPASS --v4-signing-enabled false --out ../KajuCode.apk "$out/aligned.apk"
-apksigner verify --verbose ../KajuCode.apk
-aapt dump badging ../KajuCode.apk | head -10
+apksigner sign --ks "$KEYSTORE" --ks-pass env:STOREPASS --v4-signing-enabled false --out "${APK_PATH:-../KajuCode.apk}" "$out/aligned.apk"
+apksigner verify --verbose "${APK_PATH:-../KajuCode.apk}"
+aapt dump badging "${APK_PATH:-../KajuCode.apk}" | head -10

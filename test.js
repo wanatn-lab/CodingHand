@@ -1,8 +1,11 @@
 const {maps,level,simulate}=require('./engine')
 const assert=require('node:assert/strict')
-const loops=[['R','R',2,'U'],['D','D','R','R',4],['R','U',2,4],['L','L','D',3],['R','R','D',3,'D','D'],['U','R','R',3,'U','U']]
+assert.equal(maps.length,90)
+assert.equal(new Set(maps.map(m=>m[0]+m[1])).size,90)
 maps.forEach((m,i)=>{
- let l=level(i),code=loops[i-12]||[...l.path]
+ let l=level(i),code=l.solution
+ assert.ok(!simulate(l,l.initial).win)
+ if(i>=60)assert.ok(code.some(Number.isInteger)&&code.length<l.path.length)
  assert.ok(code.length<=l.limit)
  assert.equal(simulate(l,code).win,true,'level '+(i+1))
  assert.equal(new Set(l.stars).size,l.stars.length)

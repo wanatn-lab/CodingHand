@@ -9,9 +9,10 @@ const arrow=d=>svg('<path transform="rotate('+({L:-90,U:0,D:180,R:90})[d]+' 50 5
 const play=svg('<path fill="white" d="M18 15Q18 1 32 9L89 42Q101 50 89 58L32 91Q18 99 18 85Z"/>')
 const names={L:'ซ้าย',R:'ขวา',U:'ขึ้น',D:'ลง'}
 const worlds=['เกาะก้าวแรก','ป่าชวนคิด','อ่าวคำสั่งซ้ำ']
-let index=0,l,code=[],done=[],busy=false,token=0,sound=true,ctx
-try{const data=JSON.parse(localStorage.kaju);index=data.index;done=data.done;sound=data.sound}catch{}
-function save(){try{localStorage.kaju=JSON.stringify({index,done,sound})}catch{}}
+let index=0,l,code=[],done=[],busy=false,token=0,sound=true,ctx,problem=-1
+try{const data=JSON.parse(localStorage.kaju);const migrate=i=>data.v===2?i:Math.floor(i/6)*30+i%6
+ index=migrate(data.index);done=data.done.map(migrate);sound=data.sound;Object.assign(pet,data.pet||{})}catch{}
+function save(){try{localStorage.kaju=JSON.stringify({v:2,index,done,sound,pet})}catch{}}
 const music=new Audio()
 music.loop=true
 music.volume=0.28
@@ -21,16 +22,16 @@ let appPaused=false
 function setAppPaused(paused){appPaused=paused;syncMusic()}
 let musicTrack=''
 function syncMusic(){
- const track=index>=12?'kaju_gameplay_loop_alt_cove.ogg':'kaju_gameplay_loop.ogg'
+ const track=index>=60?'kaju_gameplay_loop_alt_cove.ogg':'kaju_gameplay_loop.ogg'
  if(track!==musicTrack){music.pause();music.src=track;musicTrack=track}
- if(sound&&audioUnlocked&&!document.hidden&&!appPaused)music.play().catch(()=>{})
+ if(!resting&&sound&&audioUnlocked&&!document.hidden&&!appPaused)music.play().catch(()=>{})
  else music.pause()
 }
 document.addEventListener('pointerdown',()=>{audioUnlocked=true;syncMusic()},{capture:true})
 document.addEventListener('keydown',()=>{audioUnlocked=true;syncMusic()},{capture:true})
 document.addEventListener('visibilitychange',syncMusic)
 function tone(hz){
- if(!sound)return
+ if(!sound||appPaused||document.hidden)return
  try{
  ctx??=new AudioContext()
  ctx.resume()
@@ -40,6 +41,22 @@ function tone(hz){
  o.start();o.stop(ctx.currentTime+.27)
  }catch{}
 }
+function feedback(kind){
+ if(!sound||appPaused||document.hidden)return
+ try{
+ ctx??=new AudioContext();ctx.resume()
+ const notes=kind==='win'?[523,659,784,1047]:kind==='star'?[740,988]:[392,294]
+ const start=ctx.currentTime
+ notes.forEach((hz,i)=>{
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=start+i*(kind==='win'?.13:.16)
+  o.type=kind==='fail'?'sine':'triangle';o.frequency.value=hz
+  o.connect(g);g.connect(ctx.destination)
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.13,t+.02)
+  g.gain.exponentialRampToValueAtTime(.001,t+.22)
+  o.start(t);o.stop(t+.23)
+ })
+ }catch{}
+}
 function soundIcon(){
  $('sound').innerHTML=icon('M10 39H28L52 18V82L28 61H10Z'+(sound?'M68 34Q80 50 68 66M81 21Q102 50 81 79':'M68 38L91 62M68 62L91 38'))
  $('sound').setAttribute('aria-pressed',sound)
@@ -47,8 +64,8 @@ function soundIcon(){
 $('sound').onclick=()=>{sound=!sound;soundIcon();save();syncMusic();tone(600)}
 soundIcon()
 $('program').innerHTML=icon('M32 22L7 50L32 78M68 22L93 50L68 78M58 12L42 88')+'ชุดคำสั่ง'
-$('undo').innerHTML=icon('M35 17L9 43L35 68M10 43H64Q92 43 89 66Q86 83 66 83')+'ย้อนกลับ'
-$('clear').innerHTML=icon('M12 24H88M37 22V11H63V22M22 36L28 89H72L78 36M43 42V73M57 42V73')+'ล้างทั้งหมด'
+$('undo').innerHTML=icon('M35 17L9 43L35 68M10 43H64Q92 43 89 66Q86 83 66 83')+'ถอย'
+$('clear').innerHTML=icon('M12 24H88M37 22V11H63V22M22 36L28 89H72L78 36M43 42V73M57 42V73')+'ล้าง'
 for(const d of 'LUDR'){
  const b=document.createElement('button')
  b.className=d;b.innerHTML=arrow(d);b.ariaLabel=names[d];b.setAttribute('aria-label',names[d])
@@ -58,78 +75,109 @@ function position(p){
  const h=$('hero')
  h.style.left=(p%l.w)*100/l.w+'%';h.style.top=(Math.floor(p/l.w)-.08)*100/l.h+'%'
 }
+function grow(){
+ const stage=growth()
+ document.body.dataset.power=power()
+ document.body.classList.toggle('starter',l.world===0)
+ document.body.style.setProperty('--size',.76+.045*stage)
+ document.body.style.setProperty('--tint',stage*22+'deg')
+ $('program').innerHTML='🏡 Lv.'+(stage+1)+' <progress max="'+(milestones[stage+1]||90)+'" value="'+done.length+'"></progress> ⭐ '+wallet()
+}
+let assisted=false
+function point(target){
+ document.querySelectorAll('.point').forEach(b=>b.classList.remove('point'))
+ if(target)target.classList.add('point')
+}
+function coach(){
+ const result=simulate(l,code)
+ const first=code.findIndex((d,i)=>d!==l.solution[i])
+ const wrong=result.error!==undefined?result.error:first
+ const guide=assisted||index<3||index===60||index<10&&!code.length
+ const next=l.solution[code.length]
+ const button=typeof next==='number'?document.querySelector('#loops [value="'+next+'"]'):document.querySelector('#dirs .'+next)
+ if(result.win){
+  point($('run'));$('instruction').textContent='กด ▶ ให้คาจูเดินเลย!'
+ }else if(l.debug&&first>=0&&first<l.solution.length){
+  $('instruction').textContent='แตะลูกศรในช่องเพื่อหมุน'
+  if(guide){point($('queue').children[first]);$('msg').innerHTML='หมุนให้ชี้ '+arrow(l.solution[first])}
+ }else if((guide&&wrong>=0)||result.error!==undefined||code.length===l.limit){
+  point($('undo'));$('instruction').textContent='แตะ ↶ เพื่อลบก้าวล่าสุด'
+ }else if(guide){
+  point(button);$('instruction').textContent=typeof next==='number'?'แตะ ↻ '+next+' ซ้ำ '+next+' ก้าวล่าสุด':'แตะลูกศรตามมือ'
+ }else if(!code.length)$('instruction').textContent='แตะลูกศรบอกทาง'
+ else $('instruction').textContent='เพิ่มลูกศร หรือกด ▶ ลองเดิน'
+}
 function reset(){
- token++;busy=false
+ token++;busy=false;problem=-1
  const b=$('board')
  b.style.gridTemplateColumns='repeat('+l.w+',1fr)'
- b.style.filter=['','hue-rotate(22deg)','hue-rotate(-25deg)'][Math.floor(index/6)]
- b.innerHTML=Array.from({length:l.w*l.h},(_,p)=>'<div class="cell">'+(l.rocks.includes(p)?rock:p===l.end?flag:l.stars.includes(p)?star:p%3===0?grass:'')+'</div>').join('')+'<div id="hero" style="width:'+100/l.w+'%;height:'+108/l.h+'%"><img alt="คาจู" src="HERO"></div>'
+ b.style.filter=['','hue-rotate(22deg)','hue-rotate(-25deg)'][l.world]
+ b.innerHTML=Array.from({length:l.w*l.h},(_,p)=>'<div class="cell">'+(l.rocks.includes(p)?rock:p===l.end?flag:l.stars.includes(p)?star:p%3===0?grass:'')+'</div>').join('')+'<div id="hero" style="width:'+100/l.w+'%;height:'+108/l.h+'%">'+creature()+'</div>'
  position(l.start)
+ grow()
+ const preview=simulate(l,code)
+ for(const f of preview.frames){
+  const tile=b.children[f.p]
+  tile.classList.add('trail')
+ }
+ if(preview.frames.length)b.children[preview.frames[preview.frames.length-1].p].classList.add('destination')
  $('msg').innerHTML='เก็บดาว '+star+' ให้ครบ แล้วไปที่ธง '+flag
  render()
 }
 function render(active=-1,bad=-1){
  $('count').textContent=code.length+' / '+l.limit
+ point(null)
+ if(busy)$('instruction').textContent='ดูคาจูเดินตามลูกศร'
  $('queue').innerHTML=Array.from({length:l.limit},(_,i)=>{
  const d=code[i],loop=typeof d==='number'
  return '<div class="slot '+(d?'full '+(loop?'loop':d):'')+(i===active?' active':'')+(i===bad?' bad':'')+'">'+(d?loop?'↻ '+d:arrow(d):i+1)+'</div>'
  }).join('')
+ $('run').disabled=!code.length
  $('run').innerHTML=busy?'■ หยุด':play+'เริ่มเดิน'
  $('undo').disabled=$('clear').disabled=!code.length||busy
  $('hint').disabled=busy
  for(const b of $('dirs').children)b.disabled=busy||code.length>=l.limit
  for(const b of $('loops').children)b.disabled=busy||code.length>=l.limit||expand(code).length<+b.value
+ if(!busy&&bad<0)coach()
 }
-function start(i){
- index=i;l=level(i);code=[];save();syncMusic()
+function start(i,route){
+ assisted=false
+ index=i;l=route?{...customLevel(route),route}:level(i);code=[];save();syncMusic()
  $('overlay').hidden=true
  $('choose').innerHTML=icon('M12 12H40V40H12ZM60 12H88V40H60ZM12 60H40V88H12ZM60 60H88V88H60Z')+' ด่าน '+(i+1)+' ▾'
+ if(route)$('choose').textContent='🏁 ของฉัน ▾'
  $('loops').innerHTML=''
- if(i>=12)for(let n=1;n<=4;n++){
+ if(l.world===2)for(let n=1;n<=4;n++){
  const b=document.createElement('button');b.className='loop';b.textContent='↻ '+n;b.value=n;b.onclick=()=>add(n);$('loops').append(b)
  }
- if(i>=9&&i<12){
- code=[...l.path]
- code[code.length-2]=({L:'R',R:'L',U:'D',D:'U'})[code[code.length-2]]
- }
+ code=l.initial.slice()
  reset()
- if(i>=9&&i<12)$('msg').textContent='มีลูกศรผิด 1 ตัว ลองหาให้เจอ!'
- if((i===9||i===12)&&!done.includes(i))help()
+ if(l.debug)$('msg').textContent='มีลูกศรผิด 1 ตัว ลองหมุนดู!'
+ if(l.debug&&!done.includes(i)&&i===33){assisted=true;coach()}
 }
 $('queue').onclick=e=>{
  const slot=e.target.closest('.full')
- if(!slot||busy||index<9||index>=12)return
+ if(!slot||busy)return
  const i=[...$('queue').children].indexOf(slot)
+ if(i===problem&&(!l.debug||i>=l.solution.length)){code.splice(i);assisted=true;reset();return}
+ if(typeof code[i]!=='string')return
  code[i]=({L:'U',U:'R',R:'D',D:'L'})[code[i]]
  tone(620);reset()
 }
 function add(d){
  if(busy||code.length>=l.limit)return
  code.push(d);tone(340+code.length*32);reset()
- if(code.length===l.limit)$('msg').textContent='เต็มแล้ว ลองกดเริ่มเดิน'
+
 }
 $('undo').onclick=()=>{code.pop();reset()}
 $('clear').onclick=()=>{code=[];reset()}
-$('hint').onclick=()=>{
- reset()
- const steps=expand(code)
- let k=0
- while(k<steps.length&&steps[k].dir===l.path[k])k++
- const repeatHints=[{2:2},{4:4},{2:2,4:4},{3:3},{3:3},{3:3}]
- const repeat=index>=12&&repeatHints[index-12][k]
- $('msg').textContent=k===l.path.length?'ลองกดเริ่มเดินได้เลย':k<steps.length?'ลองแก้คำสั่งที่ '+(steps[k].i+1)+' ตามทางตัวอย่าง':repeat?'กด ↻ '+repeat+' เพื่อซ้ำ '+repeat+' ก้าวล่าสุด':'ก้าวที่ '+(k+1)+' ไปทาง'+names[l.path[k]]
- if(k<l.path.length&&code.length===l.limit&&k===steps.length)$('msg').textContent='ลองล้างแล้วใช้คำใบ้ทีละก้าว'
- if(k===l.path.length&&k<steps.length){$('msg').textContent='ลองย้อนกลับเพื่อตัดก้าวที่เกินมา';return}
- if(k<steps.length){
- render(-1,steps[k].i)
- if(index>=9&&index<12)$('msg').textContent='แตะช่องสีแดงให้ชี้'+(names[l.path[k]]||'ใหม่')
- }
-}
+$('hint').onclick=()=>{assisted=true;reset()}
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 $('run').onclick=async()=>{
  if(busy)return reset()
  if(!code.length){$('msg').textContent='แตะลูกศรเพื่อเพิ่มคำสั่งก่อนนะ';return}
  reset();busy=true;render()
+ document.querySelectorAll('.trail').forEach(t=>t.classList.remove('trail','destination'))
  const id=token,{frames,error,win}=simulate(l,code)
  let stars=l.stars.length
  for(const f of frames){
@@ -138,37 +186,57 @@ $('run').onclick=async()=>{
  await wait(390)
  if(id!==token)return
  if(f.stars.length<stars){
- stars--;$('board').children[f.p].innerHTML='';tone(910)
+ stars--;$('board').children[f.p].innerHTML='';feedback('star')
  }
  }
- busy=false;render(-1,error)
+ busy=false
  if(win){
- if(!done.includes(index))done.push(index)
- save();tone(1200)
- popup('<img src="HERO"><h2>เก่งมาก คาจูถึงธงแล้ว!</h2><p>ผ่านแล้ว '+done.length+' จาก 18 ด่าน</p><button class="go" id="next">'+(index===17?'เลือกด่าน':'ด่านต่อไป')+'</button>')
- $('next').onclick=()=>index===17?choose():start(index+1)
+ victory()
  }else{
- tone(190)
- $('msg').textContent=error!==undefined?'ก้าวนี้ติด ลองแก้ช่องสีแดง':stars?'ยังเหลือดาวอีก '+stars+' ดวง':'อีกนิดเดียว เดินต่อไปที่ธง'
+ if(!l.custom&&!pet.tries.includes(index)&&!done.includes(index)){
+  pet.tries.push(index);save();grow()
+  const bonus=document.createElement('span')
+  bonus.className='bonus';bonus.textContent='⭐ +1';$('program').append(bonus)
+ }
+ feedback('fail');assisted=true
+ if(error!==undefined){
+  const mismatch=code.findIndex((d,i)=>d!==l.solution[i])
+  problem=l.debug&&mismatch>=0?mismatch:error
+  render(-1,problem)
+  $('hero').classList.add('angry')
+  if(frames.length&&frames[frames.length-1].p%l.w>=l.w/2||!frames.length&&l.start%l.w>=l.w/2)$('hero').classList.add('flip')
+  $('msg').textContent='อุ๊ย! ทางนี้ไปไม่ได้'
+  $('instruction').textContent=l.debug&&problem<l.solution.length?'แตะช่องแดงเพื่อหมุน':'แตะช่องแดงเพื่อลบตั้งแต่ก้าวนี้'
+  point($('queue').children[problem])
+ }else{
+  render()
+  $('msg').innerHTML=stars?'ยังเหลือ '+star+' อีก '+stars+' ดวง':'อีกนิดเดียว ไปที่ '+flag
+ }
  }
 }
-function popup(html){
- $('dialog').innerHTML='<div class="row" style="justify-content:flex-end"><button class="icon" id="close" aria-label="ปิด">✕</button></div>'+html
+function popup(html,closable=true){
+ $('dialog').scrollTop=0
+ $('dialog').innerHTML=(closable?'<div class="row" style="justify-content:flex-end"><button class="icon" id="close" aria-label="ปิด">✕</button></div>':'')+html
  $('overlay').hidden=false
- $('close').onclick=()=>{$('overlay').hidden=true;reset()}
+ if(closable)$('close').onclick=()=>{$('overlay').hidden=true;reset()}
 }
-function choose(){
+function choose(world=l.world){
  if(busy)reset()
- popup(worlds.map((name,j)=>'<p>'+name+' • '+['4–5','6–7','8–10'][j]+' ปี</p><div class="grid">'+Array.from({length:6},(_,k)=>{
- const i=j*6+k
- return '<button value="'+i+'" class="'+(done.includes(i)?'done':'')+'">'+(i+1)+'</button>'
- }).join('')+'</div>').join('')+'<p class="small">สีเขียวคือด่านที่ผ่านแล้ว</p>')
+ const tabs=worlds.map((name,j)=>'<button class="'+(world===j?'done':'')+'" data-world="'+j+'">'+['🌱','🌳','🌊'][j]+' '+['4–5','6–7','8–10'][j]+'</button>').join('')
+ popup('<div class="row tabs">'+tabs+'</div><p>'+worlds[world]+'</p><div class="grid">'+Array.from({length:30},(_,k)=>{
+ const i=world*30+k
+ return '<button value="'+i+'" class="'+(done.includes(i)?'done ':'')+(i===index?'active':'')+'">'+(i+1)+'</button>'
+ }).join('')+'</div>')
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>choose(+b.dataset.world))
  document.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>start(+b.value))
 }
 function help(){
  if(busy)reset()
- popup('<img src="HERO"><h2>พาคาจูไปที่ธง</h2><p>แตะลูกศรเรียงกัน ทีละก้าว<br>เก็บดาวทุกดวง หลบก้อนหิน แล้วหยุดที่ธง</p><p>กด “เริ่มเดิน” เพื่อดูผล<br>ถ้าเดินติด ลองย้อนกลับแล้วเปลี่ยนลูกศร</p>'+(index>=12?'<p>ปุ่มสีชมพู ↻ 2 ให้เดินซ้ำ 2 ก้าวล่าสุดอีกครั้ง เช่น → ↓ ↻ 2 จะได้ → ↓ → ↓</p>':index>=9?'<p>แตะลูกศรในชุดคำสั่งเพื่อหมุนทีละตัว</p>':'<p>ลองเริ่มด้วย '+names[l.path[0]]+' 1 ก้าว</p>')+'<button class="go" id="ok">ลองเล่นเลย</button>')
- $('ok').onclick=$('close').onclick
+ popup(creature()+'<h2>พาคาจูไปที่ธง</h2><div class="demo">'+star+' ➜ '+flag+'</div><p>'+(l.world===2?'→ ↓ ↻ 2 = → ↓ → ↓':l.debug?'แตะลูกศรในช่องเพื่อหมุน':'แตะลูกศร แล้วกด ▶')+'</p><button class="go" id="ok">👆 ช่วยบอกทาง</button>')
+ $('ok').onclick=()=>{assisted=true;$('close').click()}
 }
-$('choose').onclick=choose;$('help').onclick=help
+$('choose').onclick=()=>choose();$('help').onclick=help
+$('program').onclick=()=>home()
 start(index)
+if(!pet.name)hatch()
+else greet()

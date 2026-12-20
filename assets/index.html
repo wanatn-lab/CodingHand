@@ -40,6 +40,11 @@ aside,article{background:#fffcf0;border:5px solid white;box-shadow:0 7px #e6d9b7
 .full{border:none;color:white;font-weight:900;box-shadow:inset 0 -4px var(--edge)}
 .active{outline:4px solid #ffb218}
 .bad{outline:4px solid #f54c58}
+.guide{outline:4px solid #ffd143;box-shadow:0 0 0 7px #fff4a6,0 5px var(--edge,#b3d6de)}
+#instruction{background:#e7f6fa;color:#215671;border-radius:.75em;padding:.32em .7em;margin:.4em 0;font-size:.83em;line-height:1.3;min-height:2em}
+#instruction strong{color:#b24e21}
+.celebrate{font-size:2.2em;line-height:1}
+.secondary{padding:.55em 1em;margin-top:.85em;font-size:.9em}
 #tools{justify-content:flex-end;gap:.8em}
 #tools button{gap:.25em;font-size:.8em;background:none;box-shadow:none}
 #tools svg{width:1.28em;height:1.28em}
@@ -112,14 +117,130 @@ hr{margin:.23em 0}
 main{gap:23px;padding-bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){#hero img,.cell .star{animation:none}}
+#program img{width:1.7em;height:1.7em;filter:hue-rotate(var(--tint))}
+#program progress{width:4em;accent-color:#50bf4c}
+#hero img,.happy img{scale:var(--size);transform-origin:bottom center;filter:hue-rotate(var(--tint))}
+#hero.flip{transform:scaleX(-1)}
+.happy{position:relative;width:110px;margin:auto}
+.happy:after,#hero.angry:after{content:'';position:absolute;left:63%;top:55%;height:19%;width:90%;transform-origin:left center;border-radius:100%;background:linear-gradient(#20bbff,#fff 45%,#fff 55%,#22e4ff);box-shadow:0 0 10px #23eaff;animation:beam .85s ease-out 2 both;pointer-events:none}
+#hero.angry:after{background:radial-gradient(ellipse at 30% 50%,#fff79c,#ff9721 52%,#fa443b 76%);box-shadow:none;width:85%;height:32%;clip-path:polygon(0 55%,48% 0,40% 28%,96% 5%,66% 46%,100% 78%,55% 72%,68% 100%);animation-iteration-count:1}
+#hero.angry img{filter:hue-rotate(194deg);animation:grr .22s 3}
+@keyframes beam{0%,100%{transform:scale(0) rotate(-15deg)}35%,70%{transform:rotate(-15deg)}}
+@keyframes grr{50%{transform:translateX(-5%)}}
+.demo{display:flex;align-items:center;justify-content:center;gap:.5em;font-size:2em}
+.demo svg{width:1.45em;height:1.45em}
+.tabs button{flex:1;min-height:44px;font-size:.9em}
+.grid{gap:.55em .3em}
+.slot.full{cursor:pointer}
+.slot svg{width:68%;height:68%}
+.point{position:relative;outline:3px solid #ffb211;z-index:3}
+.point:after{content:'👆';font-size:clamp(25px,4vh,40px);position:absolute;top:43%;left:58%;pointer-events:none;filter:drop-shadow(0 2px 1px #99503177);animation:bob .8s infinite}
+.bad.point{outline-color:#ed3345}
+.trail:after{content:'';position:absolute;bottom:5%;width:22%;height:12%;border-radius:50%;background:#238e72}
+.destination{outline:3px dashed #247c78;outline-offset:-4px}
+#tools button,#hint{min-height:40px}
+#tools svg{width:2em;height:2em}
+#undo{color:#1865a1}
+#instruction{margin:0 0 .2em}
+#queue{margin:.3em 0}
+#dirs{margin:.36em 0 .7em}
+hr{margin:.2em 0}
+@media(max-aspect-ratio:11/10){
+#board{width:min(100%,calc(90vh - 385px));min-width:215px}
+#program img{height:1.35em}
+#tools{justify-content:space-between}
+#tools button{padding:0 .6em;font-size:.92em}
+#hint{min-height:34px}
+#run{min-height:44px}
+}
+@media(max-height:450px) and (orientation:landscape){
+#dialog{padding:.5em 1em 1em}
+#dialog img,.happy{height:65px;width:65px}
+#dialog h2,#dialog p{margin:.22em 0}
+#tools button,#hint{min-height:29px}
+}
+@media(prefers-reduced-motion:reduce){.point:after,.happy:after,#hero.angry:after,#hero.angry img{animation:none}}
+
+.trail:after{content:'';width:8%;height:14%;border-radius:70%;transform:rotate(-22deg);box-shadow:.39em -.12em #238e72}
+@media(max-aspect-ratio:11/10){
+.starter #board{width:min(100%,calc(90vh - 319px))}
+.starter .slot{aspect-ratio:1.22}
+#program progress{width:3.3em}
+}
+@media(max-aspect-ratio:11/10) and (max-height:620px){
+#board{min-width:190px}
+#tools button,#hint{min-height:32px}
+#program{font-size:.92em}
+#loops button{min-height:32px}
+}
+.pet{display:inline-block;position:relative;width:100%;height:100%;pointer-events:none;container-type:inline-size}
+.pet svg{display:block;width:100%;height:100%}
+.pet i{position:absolute;line-height:1;font-style:normal;font-size:30px;font-size:30cqw}
+.pet .hat{left:27%;top:-22%;font-size:50cqw}
+.pet .eyes{top:16%;left:32%;font-size:52cqw}
+.pet .body{left:33%;top:57%;font-size:43cqw}
+.pet .pattern{left:41%;top:70%;font-size:21cqw}
+#hero .pet{scale:var(--size);transform-origin:center bottom;animation:bob 2.3s infinite}
+#hero.hello .pet{animation:arrive .85s ease-out}
+#hero.curious .pet{transform:rotate(-16deg);animation:none}
+#hero.angry .pet{animation:grr .22s 3}
+#hero.angry:after{background:none;content:'❔';clip-path:none;top:-24%;left:64%;font-size:1.3em}
+.happy{height:110px;animation:hop .65s 2}
+.happy:after{display:none}
+.happy em,#pat.jump:after{position:absolute;left:61%;top:45%;font:normal 36px sans-serif;animation:burst .93s 2 both}
+#pat.jump:after{content:'💕'}
+body[data-power="3"] .happy:after,body[data-power="4"] .happy:after,body[data-power="6"] .happy:after,body[data-power="7"] .happy:after{display:block}
+.happy.evolve{animation:transformPet 1.3s both}
+#program{box-shadow:none;background:#e6f7f7;padding:0 .45em;border-radius:1em;height:1.7em;font-size:.92em}
+#program progress{width:3em}
+#egg,.arrival,#dialog>.pet{display:block;width:135px;height:135px;margin:12px auto 24px;box-shadow:none}
+#egg svg{animation:wiggle 1.3s infinite}
+.arrival{animation:arrive .75s}
+#nickname{user-select:text;width:95%;font:inherit;padding:.5em;border:2px solid #56b8c3;border-radius:14px;text-align:center;color:inherit}
+.choices,#catalog,#draw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}
+.choices:has(>button:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.choices button,#rename,#rest{min-height:44px;font-size:.86em;background-color:#def4f8}
+#rename{padding:0 1em;max-width:72%;overflow-wrap:anywhere}
+#rest{width:100%;margin-bottom:16px}
+#catalog{grid-template-columns:repeat(4,1fr)}
+#catalog button{font-size:1.55em;flex-direction:column;min-height:62px;background-color:#fff0cd;--edge:#eebd68}
+#catalog small{font-size:13px}
+#catalog .done,.choices .done{background:#bced89;--edge:#80c745}
+#draw{grid-template-columns:repeat(5,1fr);gap:8px}
+#draw button{aspect-ratio:1;border-radius:12px;background:#bce8fa}
+#draw button.done{background:#b0ed79;opacity:1}
+#draw button:disabled:not(.done){background:#c7d3da}
+.island{position:relative;margin:16px 0 6px;height:148px;background:radial-gradient(ellipse 55% 24% at 50% 78%,#bcf881 80%,#75c65c 82% 91%,#ffdd83 92% 99%,transparent 100%),linear-gradient(#88dcff,#ddfaff 65%,#55d6eb 66%);border-radius:22px}
+.island>span,.island>b{position:absolute;bottom:22%;left:7%;font-size:48px}
+.island>span+span{left:auto;right:3%;bottom:27%}
+.island>b{left:auto;right:16%;bottom:12%;font-size:35px;pointer-events:none}
+#pat{position:absolute;left:50%;margin-left:-57px;bottom:10%;width:114px;height:114px;background:none;box-shadow:none}
+#pat.jump{animation:hop .6s}
+.shadowPet{width:46px;height:46px;filter:brightness(0) opacity(.64)}
+.rank{font-size:.85em}
+.rank progress{width:24%;accent-color:#54c15a}
+#dialog:has(.island){padding:.75em 1em 1.35em}
+#dialog:has(.island)>.row:first-child{float:right;margin-left:10px}
+@keyframes arrive{0%{transform:translateX(-75%) scale(.45)}70%{transform:translateY(-12%)}}
+@keyframes wiggle{35%{transform:rotate(-9deg)}55%{transform:rotate(9deg)}}
+@keyframes hop{45%{transform:translateY(-19px) rotate(6deg)}}
+@keyframes transformPet{0%{transform:scale(.5);filter:brightness(1.5)}60%{transform:scale(1.25);filter:drop-shadow(0 0 14px gold)}}
+@keyframes burst{0%,100%{opacity:0}10%{opacity:1;transform:scale(.4)}75%{opacity:1;transform:translate(125%,-90%) scale(1.25)}}
+body[data-power="3"] .happy:after{background:radial-gradient(ellipse at left,#fff6ae,#ffb525 48%,#fa4933);height:30%;clip-path:polygon(0 50%,70% 0,55% 32%,100% 20%,76% 55%,100% 90%,50% 72%,63% 100%);box-shadow:none}
+body[data-power="4"] .happy:after{background:#ffd232;height:31%;clip-path:polygon(0 50%,58% 8%,48% 42%,100% 20%,32% 100%,40% 64%)}
+#program{position:relative;min-height:32px}
+.bonus{position:absolute;left:45%;top:-100%;background:#ffed90;color:#8d5100;padding:3px 10px;border-radius:15px;animation:reward 1.3s forwards;pointer-events:none}
+@keyframes reward{to{transform:translateY(-20px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bonus{display:none}*,:before,:after{animation:none!important;transition:none!important}}
+
 </style>
 <header><div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgyPSIuMjUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNjRmZmNmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGNiOGE1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnIHN0cm9rZT0iIzEwNDY1NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBmaWxsPSIjZmY4NjYwIiBkPSJNMzAgODRRMCA3NiAxNSA2N0wyOCA2MlE2IDM4IDM0IDQ1WiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik00MCA2NFEyNSA4MiAyOSA5MFExNyA5MiA3IDgyUS0xIDEwNyAzNiAxMDhRNDIgMTE5IDU3IDExMUw3MiAxMTBRMTAzIDExOSA5MCA5OUw4NiA3MFoiLz4KPGVsbGlwc2UgY3g9IjY1IiBjeT0iOTQiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZmZlZmE4IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZmlsbD0iI2ZmOTY2MiIgZD0iTTM0IDMxUTEwIC00IDUxIDIxTTgwIDIzUTExMiAtNiA5OCAzNiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik0yNCA1MVEyMyAxOCA2MSAxN1E5NiAxNSAxMDIgNDRDMTIwIDU0IDExMSA3OCA5MCA4MFE0OSA4NyAzMSA3MVExOSA2NSAyNCA1MVoiLz4KPHBhdGggZmlsbD0iI2JjZmY3MCIgZD0iTTYxIDIwUTM5IDIwIDQyIDVRNTkgMyA2MiAxNlE2NyAxIDg1IDVRODEgMjEgNjEgMjBaIi8+CjxwYXRoIGZpbGw9IiNmZmYxYjgiIHN0cm9rZT0ibm9uZSIgZD0iTTQ3IDY4UTQ4IDU0IDc5IDU1UTEwOCA1MiAxMDggNjJRMTA1IDgxIDcwIDc5UTQ5IDc5IDQ3IDY4Ii8+CjxnIGZpbGw9IiMxMDM2NDYiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNDgiIHJ4PSI3IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iOTEiIGN5PSI0NSIgcng9IjYiIHJ5PSI5Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSI1OSIgcj0iMiIvPjxjaXJjbGUgY3g9IjgxIiBjeT0iNTgiIHI9IjIiLz48L2c+CjxnIGZpbGw9IndoaXRlIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjUyIiBjeT0iNDQiIHI9IjMiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjQyIiByPSIyLjYiLz48cGF0aCBvcGFjaXR5PSIuNjIiIGQ9Ik0zMyAzN1EzNCAyNiA0OCAyNlE0NiAzMSAzMyAzNyIvPjwvZz4KPHBhdGggZmlsbD0iI2ZmNzI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNNjUgNjZRNzYgNjkgODggNjRRNzkgODQgNjUgNjZaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmOTU4NSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMzYgNTlsNSAxTTk4IDU1aDQiLz4KPHBhdGggZmlsbD0iIzIzZDZhZiIgZD0iTTM1IDgzcS0yIDIwIDE0IDExbC0zLTlNOTEgODZxMTQgMTIgMTUtN2wtOSAxIi8+CjwvZz48L3N2Zz4K">Kaju<b>Code</b></div><button id="choose"></button><div class="row"><button id="sound" class="icon" aria-label="เสียง"></button><button id="help" class="icon" aria-label="วิธีเล่น">?</button></div></header>
 <main><section><div class="mission" id="msg" aria-live="polite"></div><div id="board"></div></section>
-<aside><div class="row"><div class="label" id="program"></div><span class="small" id="count"></span></div><div id="queue"></div>
+<aside><div id="instruction" aria-live="polite"></div><div class="row"><button class="label" aria-label="บ้านคาจู" id="program"></button><span class="small" id="count"></span></div><div id="queue"></div>
 <div class="row" id="tools"><button id="undo"></button><button id="clear"></button></div><hr>
-<div class="row"><div class="label">เลือกทิศทาง</div><button id="hint">ขอคำใบ้</button></div>
+<div class="row"><div class="label">เลือกทิศทาง</div><button id="hint">💡 ช่วยหน่อย</button></div>
 <div class="row" id="dirs"></div><div id="loops"></div><button class="go" id="run"></button></aside></main>
-<div id="overlay" hidden><article id="dialog"></article></div>
+<div id="overlay" hidden><article id="dialog" role="dialog" aria-modal="true"></article></div>
 <script>// Start, route, rocks. The last world limits program length.
 const maps=[
  [10,'RRR',[2,9,16]],[16,'UUU',[5,8,12,19]],[8,'LLD',[2,5,12,18]],
@@ -131,13 +252,56 @@ const maps=[
  [24,'RURURURU',[2,6,12,21,26,29]],[5,'LLDLLD',[0,10,12,15,19,27]],
  [0,'RRDRRDDD',[3,7,12,15,17,21,25]],[24,'URRURRUU',[2,7,13,25,21,27]]
 ]
+const original=maps.splice(0)
+const loops=[['R','R',2,'U'],['D','D','R','R',4],['R','U',2,4],['L','L','D',3],['R','R','D',3,'D','D'],['U','R','R',3,'U','U']]
+function generate(world,n){
+ // Fixed seed keeps saved stages stable across devices.
+ let seed=98761+world*71+n*137
+ const pick=m=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*m/4294967296)}
+ const w=world?6:5,size=w*(w-1)
+ for(let attempt=0;attempt<5000;attempt++){
+  const start=pick(size),route=[start],solution=[]
+  const period=2+n%3
+  const length=world===0?3+Math.floor(n/7):world===1?6+Math.floor(n/5):2*period+Math.min(5-period,Math.floor(n/6))
+  let path=''
+  while(path.length<length){
+   const i=path.length,p=route[i]
+   const moves={U:p-w,D:p+w,L:p%w?p-1:-1,R:p%w===w-1?-1:p+1}
+   const options=Object.keys(moves).filter(d=>moves[d]>=0&&moves[d]<size&&!route.includes(moves[d]))
+   const repeat=world===2&&i>=period&&i<2*period
+   const d=repeat?path[i-period]:options[pick(options.length)]
+   if(!options.includes(d))break
+   if(!repeat)solution.push(d)
+   else if(i===period)solution.push(period)
+   path+=d;route.push(moves[d])
+  }
+  if(path.length!==length||solution.length>6&&world===2||maps.some(m=>m[1]===path))continue
+  const free=Array.from({length:size},(_,i)=>i).filter(i=>!route.includes(i))
+  const rocks=Array.from({length:3+world+Math.floor(n/8)},()=>free.splice(pick(free.length),1)[0])
+  return [start,path,rocks,solution]
+ }
+ throw Error('No route '+world+' '+n)
+}
+for(let world=0;world<3;world++){
+ for(let k=0;k<6;k++){
+  const [start,path,rocks]=original[6*world+k]
+  maps.push([start,path,rocks,world===2?loops[k]:[...path]])
+ }
+ for(let n=0;n<24;n++)maps.push(generate(world,n))
+}
 function level(i){
- const [start,path,rocks]=maps[i],w=i>=9?6:5,h=w-1
+ const [start,path,rocks,solution]=maps[i],world=Math.floor(i/30),n=i%30,w=i>=33?6:5,h=w-1
  const move=(p,d)=>({U:p-w,D:p+w,L:p%w?p-1:-1,R:p%w===w-1?-1:p+1})[d]
  const route=[start]
  for(const d of path)route.push(move(route[route.length-1],d))
- const stars=(i<6?[1]:i<12?[1,path.length-1]:[1,Math.floor(path.length/2),path.length-1]).map(k=>route[k])
- return {start,path,rocks,w,h,move,stars,end:route[route.length-1],limit:i<12?12:[4,5,5,4,6,6][i-12]}
+ const stars=(world===0?[1+Math.floor((path.length-2)*n/30)]:world===1?[1,path.length-1]:[1,Math.floor(path.length/2),path.length-1]).map(k=>route[k])
+ const debug=world===1&&n>=3&&n%6>=3
+ const initial=debug?[...solution]:world===1&&n>=6?solution.slice(0,Math.floor(path.length/2)):[]
+ if(debug){
+  const j=1+(n*7)%(path.length-1)
+  initial[j]=({L:'R',R:'L',U:'D',D:'U'})[initial[j]]
+ }
+ return {start,path,rocks,w,h,move,stars,end:route[route.length-1],limit:world===2?solution.length:world===0?6:12,world,solution,initial,debug}
 }
 function expand(code){
  const steps=[]
@@ -160,6 +324,142 @@ function simulate(l,code){
 }
 if(typeof module!=='undefined')module.exports={maps,level,simulate}
 
+const stages=['ไข่คาจู','เบบี้','ลิตเติล','นักพ่นไฟ','สายฟ้า','คริสตัล','กาแล็กซี','ราชา']
+const milestones=[0,0,3,10,20,35,55,75]
+const powers=['','♥','🍃','🔥','⚡','💎','🌠','🌈']
+const pet={name:'',items:[],wear:{},best:{},tries:[],routes:[]}
+const shop=[
+ ['hat','🎩',2,'หมวก'],['hat','🎀',3,'โบ'],['eyes','🕶️',2,'แว่น'],['body','🧣',3,'ผ้าพันคอ'],
+ ['color','🟣',3,'ม่วง',130],['color','🔵',3,'ฟ้า',55],['pattern','⭐',2,'ลายดาว'],['pattern','🌸',2,'ลายดอก'],
+ ['house','🏰',5,'ปราสาท'],['house','🛖',2,'กระท่อม'],['garden','🌴',2,'ต้นไม้'],['garden','🌋',4,'ภูเขาไฟ'],
+ ['friend','🐲',4,'มังกร'],['friend','🦕',5,'คอยาว'],['friend','🦖',6,'ทีเร็กซ์']
+]
+const growth=()=>pet.name?milestones.filter(n=>done.length>=n).length-1:0
+const wallet=()=>done.length*2+pet.tries.filter(i=>!done.includes(i)).length-pet.items.reduce((a,n)=>a+shop[n][2],0)
+const equipped=key=>shop[pet.wear[key]]?.[1]||''
+const power=()=>Math.min(pet.power||growth(),growth())
+function creature(stage=growth(),outfit=true){
+ const tint=outfit?shop[pet.wear.color]?.[4]:undefined
+ const hue=tint??[0,0,22,210,252,46,115,165][stage]
+ const details=[
+ '',
+ '',
+ '<path fill="#ffd36c" d="M24 74Q-8 44 6 32L31 54Z"/>',
+ '<path fill="#ff6539" d="M26 90Q-3 80 10 42L19 55L23 24L38 69Z"/>',
+ '<path fill="#ffed49" d="M24 88L1 55L15 56L5 24L35 48L22 47L40 77Z"/>',
+ '<path fill="#9befff" d="M35 84L2 57L12 29L34 52ZM85 77L101 29L117 47L102 84Z"/>',
+ '<path fill="#8970fb" d="M31 87Q-8 64 5 25Q30 35 48 65M84 75Q94 25 116 23Q124 77 89 90"/>',
+ '<path fill="#ffc43d" d="M32 92Q0 88 1 21L41 53M84 83L117 19Q120 82 87 94"/>'
+ ]
+ const top=stage===7?'<path fill="#ffd344" d="M35 14L29 -7L49 1L60 -16L72 1L91 -7L86 15Z"/>':''
+ const armor=stage>=5?'<path fill="#8bedff" d="M48 85L64 80L80 85L64 103Z"/>':''
+ const horns=stage>=2?'<path fill="#fff1b6" d="M31 32Q17 22 22 4L43 22M91 25L105 3Q110 28 96 33"/>':''
+ const outfitIcon=k=>outfit?equipped(k):''
+ return '<span class="pet"><svg viewBox="0 0 120 120"><g stroke="#17465a" stroke-width="3" stroke-linejoin="round">'+details[stage]+'</g><image width="120" height="120" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgyPSIuMjUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNjRmZmNmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGNiOGE1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnIHN0cm9rZT0iIzEwNDY1NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBmaWxsPSIjZmY4NjYwIiBkPSJNMzAgODRRMCA3NiAxNSA2N0wyOCA2MlE2IDM4IDM0IDQ1WiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik00MCA2NFEyNSA4MiAyOSA5MFExNyA5MiA3IDgyUS0xIDEwNyAzNiAxMDhRNDIgMTE5IDU3IDExMUw3MiAxMTBRMTAzIDExOSA5MCA5OUw4NiA3MFoiLz4KPGVsbGlwc2UgY3g9IjY1IiBjeT0iOTQiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZmZlZmE4IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZmlsbD0iI2ZmOTY2MiIgZD0iTTM0IDMxUTEwIC00IDUxIDIxTTgwIDIzUTExMiAtNiA5OCAzNiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik0yNCA1MVEyMyAxOCA2MSAxN1E5NiAxNSAxMDIgNDRDMTIwIDU0IDExMSA3OCA5MCA4MFE0OSA4NyAzMSA3MVExOSA2NSAyNCA1MVoiLz4KPHBhdGggZmlsbD0iI2JjZmY3MCIgZD0iTTYxIDIwUTM5IDIwIDQyIDVRNTkgMyA2MiAxNlE2NyAxIDg1IDVRODEgMjEgNjEgMjBaIi8+CjxwYXRoIGZpbGw9IiNmZmYxYjgiIHN0cm9rZT0ibm9uZSIgZD0iTTQ3IDY4UTQ4IDU0IDc5IDU1UTEwOCA1MiAxMDggNjJRMTA1IDgxIDcwIDc5UTQ5IDc5IDQ3IDY4Ii8+CjxnIGZpbGw9IiMxMDM2NDYiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNDgiIHJ4PSI3IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iOTEiIGN5PSI0NSIgcng9IjYiIHJ5PSI5Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSI1OSIgcj0iMiIvPjxjaXJjbGUgY3g9IjgxIiBjeT0iNTgiIHI9IjIiLz48L2c+CjxnIGZpbGw9IndoaXRlIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjUyIiBjeT0iNDQiIHI9IjMiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjQyIiByPSIyLjYiLz48cGF0aCBvcGFjaXR5PSIuNjIiIGQ9Ik0zMyAzN1EzNCAyNiA0OCAyNlE0NiAzMSAzMyAzNyIvPjwvZz4KPHBhdGggZmlsbD0iI2ZmNzI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNNjUgNjZRNzYgNjkgODggNjRRNzkgODQgNjUgNjZaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmOTU4NSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMzYgNTlsNSAxTTk4IDU1aDQiLz4KPHBhdGggZmlsbD0iIzIzZDZhZiIgZD0iTTM1IDgzcS0yIDIwIDE0IDExbC0zLTlNOTEgODZxMTQgMTIgMTUtN2wtOSAxIi8+CjwvZz48L3N2Zz4K" style="filter:hue-rotate('+hue+'deg)"/><g stroke="#17465a" stroke-width="3" stroke-linejoin="round">'+horns+armor+(outfitIcon('hat')?'':top)+'</g></svg>'+['hat','eyes','body','pattern'].map(k=>'<i class="'+k+'">'+outfitIcon(k)+'</i>').join('')+'</span>'
+}
+function hatch(){
+ popup('<h2>ใครอยู่ในไข่นะ?</h2><button id="egg" aria-label="ฟักไข่">'+svg('<ellipse cx="50" cy="90" rx="39" ry="7" fill="#9eca62"/><path fill="#fff7cb" stroke="#175670" stroke-width="3" d="M50 4C17 4 -14 93 50 93S83 4 50 4Z"/><g fill="#36d4ab"><circle cx="40" cy="26" r="8"/><circle cx="65" cy="49" r="12"/><circle cx="31" cy="62" r="10"/><circle cx="57" cy="78" r="5"/></g>')+'</button><button class="go" id="crack">👆 ฟักไข่</button>',false)
+ $('egg').onclick=$('crack').onclick=()=>{feedback('win');naming(true)}
+}
+function naming(first){
+ popup('<div class="arrival">'+creature(1)+'</div><h2>ตั้งชื่อเพื่อนตัวน้อย</h2><input id="nickname" maxlength="16" aria-label="ชื่อคาจู" autocomplete="off"><div class="choices" id="names">'+['คาจู','โมจิ','ปุยเมฆ'].map(n=>'<button>'+n+'</button>').join('')+'</div><button class="go" id="begin">'+play+' ไปเล่นกัน</button>',!first)
+ $('nickname').value=pet.name||'คาจู'
+ $('names').onclick=e=>{if(e.target.tagName==='BUTTON')$('nickname').value=e.target.textContent}
+ $('begin').onclick=()=>{pet.name=$('nickname').value.trim()||'คาจู';save();$('overlay').hidden=true;reset();greet()}
+}
+function greet(){
+ $('hero').classList.add('hello')
+ $('msg').textContent='👋 '+pet.name+' พร้อมแล้ว!'
+ setTimeout(()=>{if($('msg').textContent.startsWith('👋'))$('msg').innerHTML='เก็บดาว '+star+' แล้วไปที่ '+flag},2400)
+}
+function home(tab=0){
+ if(busy)reset()
+ document.body.dataset.power=power()
+ const stage=growth(),next=milestones[stage+1]
+ popup('<div class="row"><button id="rename"></button><b>⭐ '+wallet()+'</b></div><div class="island"><span>'+(equipped('house')||'🏡')+'</span><span>'+equipped('garden')+'</span><button id="pat" aria-label="เล่นกับคาจู">'+creature()+'</button><b>'+equipped('friend')+'</b></div><div class="row rank"><b>Lv.'+(stage+1)+' '+stages[stage]+'</b>'+(next?'<progress value="'+done.length+'" max="'+next+'"></progress>'+done.length+'/'+next+'<div class="shadowPet">'+creature(stage+1,false)+'</div>':'👑')+'</div><div class="choices" id="categories">'+['🎒 แต่งตัว','🏝️ เกาะ','⚡ พลัง'].map((n,i)=>'<button class="'+(i===tab?'done':'')+'">'+n+'</button>').join('')+'</div><div id="catalog"></div><button class="go" id="backGame">'+play+' เล่นต่อ</button><button class="secondary" id="make">🛠️ สร้างด่าน</button>')
+ $('rename').textContent=pet.name+' ✎'
+ $('rename').onclick=()=>naming(false)
+ $('pat').onclick=()=>{feedback('star');$('pat').classList.remove('jump');void $('pat').offsetWidth;$('pat').classList.add('jump')}
+ $('backGame').onclick=$('close').onclick
+ $('make').onclick=()=>editor()
+ Array.from($('categories').children).forEach((b,i)=>b.onclick=()=>home(i))
+ const offer=(label,selected,locked,action)=>{
+  const b=document.createElement('button')
+  b.className=selected?'done':''
+  b.innerHTML=label;b.disabled=locked;b.onclick=action;$('catalog').append(b)
+ }
+ if(tab===2)powers.forEach((icon,i)=>{
+  if(i)offer(icon+'<small>'+(i>stage?'🔒 Lv.'+(i+1):stages[i])+'</small>',i===power(),i>stage,()=>{pet.power=i;save();home(2);$('pat').click()})
+ })
+ else shop.forEach(([key,emoji,cost,title],i)=>{
+  if((i<8?0:1)!==tab)return
+  const owned=pet.items.includes(i),selected=pet.wear[key]===i
+  offer(emoji+'<small>'+(owned?(selected?'✓ ':'')+title:'⭐ '+cost)+'</small>',selected,!owned&&wallet()<cost,()=>{
+   if(!owned)pet.items.push(i)
+   if(selected)delete pet.wear[key];else pet.wear[key]=i
+   feedback('star');save();home(tab)
+  })
+ })
+}
+function customLevel(route){
+ const base=level(0),solution=route.slice(1).map((p,i)=>({1:'R','-1':'L',5:'D','-5':'U'})[p-route[i]])
+ return {...base,start:route[0],end:route[route.length-1],rocks:Array.from({length:20},(_,i)=>i).filter(i=>!route.includes(i)),stars:[route[Math.floor(route.length/2)]],limit:12,solution,path:solution.join(''),custom:true}
+}
+function editor(route=[]){
+ popup('<h2>🛠️ สร้างด่าน</h2><p>แตะช่องติดกัน 3–13 ช่อง</p><div id="draw"></div><div class="choices"><button id="stepBack">↶</button><button id="tryMap" class="done">▶ เก็บและเล่น</button></div><div class="choices" id="saved"></div>')
+ const last=route[route.length-1]
+ for(let i=0;i<20;i++){
+  const b=document.createElement('button'),k=route.indexOf(i)
+  b.disabled=k>=0||route.length>=13||route.length>0&&Math.abs(i%5-last%5)+Math.abs(Math.floor(i/5)-Math.floor(last/5))!==1
+  if(k>=0){b.className='done';b.innerHTML=k===0?creature():i===last?flag:k===Math.floor(route.length/2)?star:k+1}
+  b.onclick=()=>{tone(550);editor([...route,i])};$('draw').append(b)
+ }
+ $('stepBack').disabled=!route.length
+ $('stepBack').onclick=()=>editor(route.slice(0,-1))
+ $('tryMap').disabled=route.length<3
+ $('tryMap').onclick=()=>{
+  if(!pet.routes.some(r=>r.join()===route.join()))pet.routes.push(route)
+  save();start(index,route)
+ }
+ pet.routes.forEach((r,i)=>{
+  const b=document.createElement('button');b.textContent='🏁 '+(i+1);b.onclick=()=>start(index,r);$('saved').append(b)
+ })
+}
+let resting=false,played=0,lastTick=Date.now(),idle=0
+setInterval(()=>{
+ const now=Date.now()
+ if(!resting&&!appPaused&&!document.hidden&&pet.name){
+  played+=Math.min(1500,now-lastTick)
+  if(!busy&&$('overlay').hidden&&++idle===16){
+   $('hero').classList.add('curious')
+   if(!document.querySelector('.point'))point($('hint'))
+  }
+ }
+ lastTick=now
+},1000)
+document.addEventListener('pointerdown',()=>{idle=0;$('hero')?.classList.remove('curious')})
+function victory(){
+ const before=growth(),fresh=!l.custom&&!done.includes(index)
+ if(fresh)done.push(index)
+ const old=pet.best[index]
+ if(!l.custom)pet.best[index]=Math.min(old||Infinity,code.length)
+ save();grow();feedback('win')
+ const next=index<89?index+1:maps.findIndex((_,i)=>!done.includes(i))
+ const rest=played>=720000
+ if(rest)played=0
+ const title=before<growth()?'โตแล้ว! '+stages[growth()]:l.custom?'ผ่านด่านของฉันแล้ว!':'เย้! ผ่านด่าน '+(index+1)
+ const score=l.custom?'🏁 '+code.length+' คำสั่ง':(fresh?'⭐ +'+(pet.tries.includes(index)?1:2)+' · ':'')+(old&&old>code.length?'🏅 สถิติใหม่ ':'🏅 ดีที่สุด ')+pet.best[index]+' คำสั่ง'
+ popup('<div class="celebrate">⭐ 🎉 ⭐</div><div class="happy '+(before<growth()?'evolve':'')+'">'+creature()+'<em>'+powers[power()]+'</em></div><h2>'+title+'</h2><p>'+score+'</p>'+(rest?'<button id="rest">🌙 พักสายตากันเถอะ</button>':'')+'<button class="go guide" id="next">'+(l.custom?'กลับด่าน '+(index+1):next<0?'🏆 เลือกด่าน':'ไปด่าน '+(next+1)+arrow('R'))+'</button><div class="choices"><button id="replay">↻ เล่นอีกครั้ง</button><button id="gift">🏡 ⭐ '+wallet()+'</button></div>',false)
+ $('next').onclick=()=>l.custom?start(index):next<0?choose():start(next)
+ $('replay').onclick=()=>start(index,l.route)
+ $('gift').onclick=()=>{start(l.custom||next<0?index:next);home()}
+ if(rest)$('rest').onclick=()=>{
+  resting=true;music.pause()
+  popup('<h2>🌙 พักกันก่อนนะ</h2>'+creature()+'<p>ลุกยืดตัว มองไกล ๆ แล้วค่อยกลับมา</p><button class="go" id="resume">▶ เล่นต่อ</button>',false)
+  $('resume').onclick=()=>{resting=false;start(l.custom||next<0?index:next)}
+ }
+}
+
 const $=id=>document.getElementById(id)
 const svg=(body,cls='')=>'<svg class="'+cls+'" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>'
 const icon=d=>svg('<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="10"/>')
@@ -171,9 +471,10 @@ const arrow=d=>svg('<path transform="rotate('+({L:-90,U:0,D:180,R:90})[d]+' 50 5
 const play=svg('<path fill="white" d="M18 15Q18 1 32 9L89 42Q101 50 89 58L32 91Q18 99 18 85Z"/>')
 const names={L:'ซ้าย',R:'ขวา',U:'ขึ้น',D:'ลง'}
 const worlds=['เกาะก้าวแรก','ป่าชวนคิด','อ่าวคำสั่งซ้ำ']
-let index=0,l,code=[],done=[],busy=false,token=0,sound=true,ctx
-try{const data=JSON.parse(localStorage.kaju);index=data.index;done=data.done;sound=data.sound}catch{}
-function save(){try{localStorage.kaju=JSON.stringify({index,done,sound})}catch{}}
+let index=0,l,code=[],done=[],busy=false,token=0,sound=true,ctx,problem=-1
+try{const data=JSON.parse(localStorage.kaju);const migrate=i=>data.v===2?i:Math.floor(i/6)*30+i%6
+ index=migrate(data.index);done=data.done.map(migrate);sound=data.sound;Object.assign(pet,data.pet||{})}catch{}
+function save(){try{localStorage.kaju=JSON.stringify({v:2,index,done,sound,pet})}catch{}}
 const music=new Audio()
 music.loop=true
 music.volume=0.28
@@ -183,16 +484,16 @@ let appPaused=false
 function setAppPaused(paused){appPaused=paused;syncMusic()}
 let musicTrack=''
 function syncMusic(){
- const track=index>=12?'kaju_gameplay_loop_alt_cove.ogg':'kaju_gameplay_loop.ogg'
+ const track=index>=60?'kaju_gameplay_loop_alt_cove.ogg':'kaju_gameplay_loop.ogg'
  if(track!==musicTrack){music.pause();music.src=track;musicTrack=track}
- if(sound&&audioUnlocked&&!document.hidden&&!appPaused)music.play().catch(()=>{})
+ if(!resting&&sound&&audioUnlocked&&!document.hidden&&!appPaused)music.play().catch(()=>{})
  else music.pause()
 }
 document.addEventListener('pointerdown',()=>{audioUnlocked=true;syncMusic()},{capture:true})
 document.addEventListener('keydown',()=>{audioUnlocked=true;syncMusic()},{capture:true})
 document.addEventListener('visibilitychange',syncMusic)
 function tone(hz){
- if(!sound)return
+ if(!sound||appPaused||document.hidden)return
  try{
  ctx??=new AudioContext()
  ctx.resume()
@@ -202,6 +503,22 @@ function tone(hz){
  o.start();o.stop(ctx.currentTime+.27)
  }catch{}
 }
+function feedback(kind){
+ if(!sound||appPaused||document.hidden)return
+ try{
+ ctx??=new AudioContext();ctx.resume()
+ const notes=kind==='win'?[523,659,784,1047]:kind==='star'?[740,988]:[392,294]
+ const start=ctx.currentTime
+ notes.forEach((hz,i)=>{
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=start+i*(kind==='win'?.13:.16)
+  o.type=kind==='fail'?'sine':'triangle';o.frequency.value=hz
+  o.connect(g);g.connect(ctx.destination)
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.13,t+.02)
+  g.gain.exponentialRampToValueAtTime(.001,t+.22)
+  o.start(t);o.stop(t+.23)
+ })
+ }catch{}
+}
 function soundIcon(){
  $('sound').innerHTML=icon('M10 39H28L52 18V82L28 61H10Z'+(sound?'M68 34Q80 50 68 66M81 21Q102 50 81 79':'M68 38L91 62M68 62L91 38'))
  $('sound').setAttribute('aria-pressed',sound)
@@ -209,8 +526,8 @@ function soundIcon(){
 $('sound').onclick=()=>{sound=!sound;soundIcon();save();syncMusic();tone(600)}
 soundIcon()
 $('program').innerHTML=icon('M32 22L7 50L32 78M68 22L93 50L68 78M58 12L42 88')+'ชุดคำสั่ง'
-$('undo').innerHTML=icon('M35 17L9 43L35 68M10 43H64Q92 43 89 66Q86 83 66 83')+'ย้อนกลับ'
-$('clear').innerHTML=icon('M12 24H88M37 22V11H63V22M22 36L28 89H72L78 36M43 42V73M57 42V73')+'ล้างทั้งหมด'
+$('undo').innerHTML=icon('M35 17L9 43L35 68M10 43H64Q92 43 89 66Q86 83 66 83')+'ถอย'
+$('clear').innerHTML=icon('M12 24H88M37 22V11H63V22M22 36L28 89H72L78 36M43 42V73M57 42V73')+'ล้าง'
 for(const d of 'LUDR'){
  const b=document.createElement('button')
  b.className=d;b.innerHTML=arrow(d);b.ariaLabel=names[d];b.setAttribute('aria-label',names[d])
@@ -220,78 +537,109 @@ function position(p){
  const h=$('hero')
  h.style.left=(p%l.w)*100/l.w+'%';h.style.top=(Math.floor(p/l.w)-.08)*100/l.h+'%'
 }
+function grow(){
+ const stage=growth()
+ document.body.dataset.power=power()
+ document.body.classList.toggle('starter',l.world===0)
+ document.body.style.setProperty('--size',.76+.045*stage)
+ document.body.style.setProperty('--tint',stage*22+'deg')
+ $('program').innerHTML='🏡 Lv.'+(stage+1)+' <progress max="'+(milestones[stage+1]||90)+'" value="'+done.length+'"></progress> ⭐ '+wallet()
+}
+let assisted=false
+function point(target){
+ document.querySelectorAll('.point').forEach(b=>b.classList.remove('point'))
+ if(target)target.classList.add('point')
+}
+function coach(){
+ const result=simulate(l,code)
+ const first=code.findIndex((d,i)=>d!==l.solution[i])
+ const wrong=result.error!==undefined?result.error:first
+ const guide=assisted||index<3||index===60||index<10&&!code.length
+ const next=l.solution[code.length]
+ const button=typeof next==='number'?document.querySelector('#loops [value="'+next+'"]'):document.querySelector('#dirs .'+next)
+ if(result.win){
+  point($('run'));$('instruction').textContent='กด ▶ ให้คาจูเดินเลย!'
+ }else if(l.debug&&first>=0&&first<l.solution.length){
+  $('instruction').textContent='แตะลูกศรในช่องเพื่อหมุน'
+  if(guide){point($('queue').children[first]);$('msg').innerHTML='หมุนให้ชี้ '+arrow(l.solution[first])}
+ }else if((guide&&wrong>=0)||result.error!==undefined||code.length===l.limit){
+  point($('undo'));$('instruction').textContent='แตะ ↶ เพื่อลบก้าวล่าสุด'
+ }else if(guide){
+  point(button);$('instruction').textContent=typeof next==='number'?'แตะ ↻ '+next+' ซ้ำ '+next+' ก้าวล่าสุด':'แตะลูกศรตามมือ'
+ }else if(!code.length)$('instruction').textContent='แตะลูกศรบอกทาง'
+ else $('instruction').textContent='เพิ่มลูกศร หรือกด ▶ ลองเดิน'
+}
 function reset(){
- token++;busy=false
+ token++;busy=false;problem=-1
  const b=$('board')
  b.style.gridTemplateColumns='repeat('+l.w+',1fr)'
- b.style.filter=['','hue-rotate(22deg)','hue-rotate(-25deg)'][Math.floor(index/6)]
- b.innerHTML=Array.from({length:l.w*l.h},(_,p)=>'<div class="cell">'+(l.rocks.includes(p)?rock:p===l.end?flag:l.stars.includes(p)?star:p%3===0?grass:'')+'</div>').join('')+'<div id="hero" style="width:'+100/l.w+'%;height:'+108/l.h+'%"><img alt="คาจู" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgyPSIuMjUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNjRmZmNmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGNiOGE1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnIHN0cm9rZT0iIzEwNDY1NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBmaWxsPSIjZmY4NjYwIiBkPSJNMzAgODRRMCA3NiAxNSA2N0wyOCA2MlE2IDM4IDM0IDQ1WiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik00MCA2NFEyNSA4MiAyOSA5MFExNyA5MiA3IDgyUS0xIDEwNyAzNiAxMDhRNDIgMTE5IDU3IDExMUw3MiAxMTBRMTAzIDExOSA5MCA5OUw4NiA3MFoiLz4KPGVsbGlwc2UgY3g9IjY1IiBjeT0iOTQiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZmZlZmE4IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZmlsbD0iI2ZmOTY2MiIgZD0iTTM0IDMxUTEwIC00IDUxIDIxTTgwIDIzUTExMiAtNiA5OCAzNiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik0yNCA1MVEyMyAxOCA2MSAxN1E5NiAxNSAxMDIgNDRDMTIwIDU0IDExMSA3OCA5MCA4MFE0OSA4NyAzMSA3MVExOSA2NSAyNCA1MVoiLz4KPHBhdGggZmlsbD0iI2JjZmY3MCIgZD0iTTYxIDIwUTM5IDIwIDQyIDVRNTkgMyA2MiAxNlE2NyAxIDg1IDVRODEgMjEgNjEgMjBaIi8+CjxwYXRoIGZpbGw9IiNmZmYxYjgiIHN0cm9rZT0ibm9uZSIgZD0iTTQ3IDY4UTQ4IDU0IDc5IDU1UTEwOCA1MiAxMDggNjJRMTA1IDgxIDcwIDc5UTQ5IDc5IDQ3IDY4Ii8+CjxnIGZpbGw9IiMxMDM2NDYiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNDgiIHJ4PSI3IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iOTEiIGN5PSI0NSIgcng9IjYiIHJ5PSI5Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSI1OSIgcj0iMiIvPjxjaXJjbGUgY3g9IjgxIiBjeT0iNTgiIHI9IjIiLz48L2c+CjxnIGZpbGw9IndoaXRlIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjUyIiBjeT0iNDQiIHI9IjMiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjQyIiByPSIyLjYiLz48cGF0aCBvcGFjaXR5PSIuNjIiIGQ9Ik0zMyAzN1EzNCAyNiA0OCAyNlE0NiAzMSAzMyAzNyIvPjwvZz4KPHBhdGggZmlsbD0iI2ZmNzI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNNjUgNjZRNzYgNjkgODggNjRRNzkgODQgNjUgNjZaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmOTU4NSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMzYgNTlsNSAxTTk4IDU1aDQiLz4KPHBhdGggZmlsbD0iIzIzZDZhZiIgZD0iTTM1IDgzcS0yIDIwIDE0IDExbC0zLTlNOTEgODZxMTQgMTIgMTUtN2wtOSAxIi8+CjwvZz48L3N2Zz4K"></div>'
+ b.style.filter=['','hue-rotate(22deg)','hue-rotate(-25deg)'][l.world]
+ b.innerHTML=Array.from({length:l.w*l.h},(_,p)=>'<div class="cell">'+(l.rocks.includes(p)?rock:p===l.end?flag:l.stars.includes(p)?star:p%3===0?grass:'')+'</div>').join('')+'<div id="hero" style="width:'+100/l.w+'%;height:'+108/l.h+'%">'+creature()+'</div>'
  position(l.start)
+ grow()
+ const preview=simulate(l,code)
+ for(const f of preview.frames){
+  const tile=b.children[f.p]
+  tile.classList.add('trail')
+ }
+ if(preview.frames.length)b.children[preview.frames[preview.frames.length-1].p].classList.add('destination')
  $('msg').innerHTML='เก็บดาว '+star+' ให้ครบ แล้วไปที่ธง '+flag
  render()
 }
 function render(active=-1,bad=-1){
  $('count').textContent=code.length+' / '+l.limit
+ point(null)
+ if(busy)$('instruction').textContent='ดูคาจูเดินตามลูกศร'
  $('queue').innerHTML=Array.from({length:l.limit},(_,i)=>{
  const d=code[i],loop=typeof d==='number'
  return '<div class="slot '+(d?'full '+(loop?'loop':d):'')+(i===active?' active':'')+(i===bad?' bad':'')+'">'+(d?loop?'↻ '+d:arrow(d):i+1)+'</div>'
  }).join('')
+ $('run').disabled=!code.length
  $('run').innerHTML=busy?'■ หยุด':play+'เริ่มเดิน'
  $('undo').disabled=$('clear').disabled=!code.length||busy
  $('hint').disabled=busy
  for(const b of $('dirs').children)b.disabled=busy||code.length>=l.limit
  for(const b of $('loops').children)b.disabled=busy||code.length>=l.limit||expand(code).length<+b.value
+ if(!busy&&bad<0)coach()
 }
-function start(i){
- index=i;l=level(i);code=[];save();syncMusic()
+function start(i,route){
+ assisted=false
+ index=i;l=route?{...customLevel(route),route}:level(i);code=[];save();syncMusic()
  $('overlay').hidden=true
  $('choose').innerHTML=icon('M12 12H40V40H12ZM60 12H88V40H60ZM12 60H40V88H12ZM60 60H88V88H60Z')+' ด่าน '+(i+1)+' ▾'
+ if(route)$('choose').textContent='🏁 ของฉัน ▾'
  $('loops').innerHTML=''
- if(i>=12)for(let n=1;n<=4;n++){
+ if(l.world===2)for(let n=1;n<=4;n++){
  const b=document.createElement('button');b.className='loop';b.textContent='↻ '+n;b.value=n;b.onclick=()=>add(n);$('loops').append(b)
  }
- if(i>=9&&i<12){
- code=[...l.path]
- code[code.length-2]=({L:'R',R:'L',U:'D',D:'U'})[code[code.length-2]]
- }
+ code=l.initial.slice()
  reset()
- if(i>=9&&i<12)$('msg').textContent='มีลูกศรผิด 1 ตัว ลองหาให้เจอ!'
- if((i===9||i===12)&&!done.includes(i))help()
+ if(l.debug)$('msg').textContent='มีลูกศรผิด 1 ตัว ลองหมุนดู!'
+ if(l.debug&&!done.includes(i)&&i===33){assisted=true;coach()}
 }
 $('queue').onclick=e=>{
  const slot=e.target.closest('.full')
- if(!slot||busy||index<9||index>=12)return
+ if(!slot||busy)return
  const i=[...$('queue').children].indexOf(slot)
+ if(i===problem&&(!l.debug||i>=l.solution.length)){code.splice(i);assisted=true;reset();return}
+ if(typeof code[i]!=='string')return
  code[i]=({L:'U',U:'R',R:'D',D:'L'})[code[i]]
  tone(620);reset()
 }
 function add(d){
  if(busy||code.length>=l.limit)return
  code.push(d);tone(340+code.length*32);reset()
- if(code.length===l.limit)$('msg').textContent='เต็มแล้ว ลองกดเริ่มเดิน'
+
 }
 $('undo').onclick=()=>{code.pop();reset()}
 $('clear').onclick=()=>{code=[];reset()}
-$('hint').onclick=()=>{
- reset()
- const steps=expand(code)
- let k=0
- while(k<steps.length&&steps[k].dir===l.path[k])k++
- const repeatHints=[{2:2},{4:4},{2:2,4:4},{3:3},{3:3},{3:3}]
- const repeat=index>=12&&repeatHints[index-12][k]
- $('msg').textContent=k===l.path.length?'ลองกดเริ่มเดินได้เลย':k<steps.length?'ลองแก้คำสั่งที่ '+(steps[k].i+1)+' ตามทางตัวอย่าง':repeat?'กด ↻ '+repeat+' เพื่อซ้ำ '+repeat+' ก้าวล่าสุด':'ก้าวที่ '+(k+1)+' ไปทาง'+names[l.path[k]]
- if(k<l.path.length&&code.length===l.limit&&k===steps.length)$('msg').textContent='ลองล้างแล้วใช้คำใบ้ทีละก้าว'
- if(k===l.path.length&&k<steps.length){$('msg').textContent='ลองย้อนกลับเพื่อตัดก้าวที่เกินมา';return}
- if(k<steps.length){
- render(-1,steps[k].i)
- if(index>=9&&index<12)$('msg').textContent='แตะช่องสีแดงให้ชี้'+(names[l.path[k]]||'ใหม่')
- }
-}
+$('hint').onclick=()=>{assisted=true;reset()}
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 $('run').onclick=async()=>{
  if(busy)return reset()
  if(!code.length){$('msg').textContent='แตะลูกศรเพื่อเพิ่มคำสั่งก่อนนะ';return}
  reset();busy=true;render()
+ document.querySelectorAll('.trail').forEach(t=>t.classList.remove('trail','destination'))
  const id=token,{frames,error,win}=simulate(l,code)
  let stars=l.stars.length
  for(const f of frames){
@@ -300,39 +648,59 @@ $('run').onclick=async()=>{
  await wait(390)
  if(id!==token)return
  if(f.stars.length<stars){
- stars--;$('board').children[f.p].innerHTML='';tone(910)
+ stars--;$('board').children[f.p].innerHTML='';feedback('star')
  }
  }
- busy=false;render(-1,error)
+ busy=false
  if(win){
- if(!done.includes(index))done.push(index)
- save();tone(1200)
- popup('<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgyPSIuMjUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNjRmZmNmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGNiOGE1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnIHN0cm9rZT0iIzEwNDY1NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBmaWxsPSIjZmY4NjYwIiBkPSJNMzAgODRRMCA3NiAxNSA2N0wyOCA2MlE2IDM4IDM0IDQ1WiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik00MCA2NFEyNSA4MiAyOSA5MFExNyA5MiA3IDgyUS0xIDEwNyAzNiAxMDhRNDIgMTE5IDU3IDExMUw3MiAxMTBRMTAzIDExOSA5MCA5OUw4NiA3MFoiLz4KPGVsbGlwc2UgY3g9IjY1IiBjeT0iOTQiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZmZlZmE4IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZmlsbD0iI2ZmOTY2MiIgZD0iTTM0IDMxUTEwIC00IDUxIDIxTTgwIDIzUTExMiAtNiA5OCAzNiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik0yNCA1MVEyMyAxOCA2MSAxN1E5NiAxNSAxMDIgNDRDMTIwIDU0IDExMSA3OCA5MCA4MFE0OSA4NyAzMSA3MVExOSA2NSAyNCA1MVoiLz4KPHBhdGggZmlsbD0iI2JjZmY3MCIgZD0iTTYxIDIwUTM5IDIwIDQyIDVRNTkgMyA2MiAxNlE2NyAxIDg1IDVRODEgMjEgNjEgMjBaIi8+CjxwYXRoIGZpbGw9IiNmZmYxYjgiIHN0cm9rZT0ibm9uZSIgZD0iTTQ3IDY4UTQ4IDU0IDc5IDU1UTEwOCA1MiAxMDggNjJRMTA1IDgxIDcwIDc5UTQ5IDc5IDQ3IDY4Ii8+CjxnIGZpbGw9IiMxMDM2NDYiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNDgiIHJ4PSI3IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iOTEiIGN5PSI0NSIgcng9IjYiIHJ5PSI5Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSI1OSIgcj0iMiIvPjxjaXJjbGUgY3g9IjgxIiBjeT0iNTgiIHI9IjIiLz48L2c+CjxnIGZpbGw9IndoaXRlIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjUyIiBjeT0iNDQiIHI9IjMiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjQyIiByPSIyLjYiLz48cGF0aCBvcGFjaXR5PSIuNjIiIGQ9Ik0zMyAzN1EzNCAyNiA0OCAyNlE0NiAzMSAzMyAzNyIvPjwvZz4KPHBhdGggZmlsbD0iI2ZmNzI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNNjUgNjZRNzYgNjkgODggNjRRNzkgODQgNjUgNjZaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmOTU4NSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMzYgNTlsNSAxTTk4IDU1aDQiLz4KPHBhdGggZmlsbD0iIzIzZDZhZiIgZD0iTTM1IDgzcS0yIDIwIDE0IDExbC0zLTlNOTEgODZxMTQgMTIgMTUtN2wtOSAxIi8+CjwvZz48L3N2Zz4K"><h2>เก่งมาก คาจูถึงธงแล้ว!</h2><p>ผ่านแล้ว '+done.length+' จาก 18 ด่าน</p><button class="go" id="next">'+(index===17?'เลือกด่าน':'ด่านต่อไป')+'</button>')
- $('next').onclick=()=>index===17?choose():start(index+1)
+ victory()
  }else{
- tone(190)
- $('msg').textContent=error!==undefined?'ก้าวนี้ติด ลองแก้ช่องสีแดง':stars?'ยังเหลือดาวอีก '+stars+' ดวง':'อีกนิดเดียว เดินต่อไปที่ธง'
+ if(!l.custom&&!pet.tries.includes(index)&&!done.includes(index)){
+  pet.tries.push(index);save();grow()
+  const bonus=document.createElement('span')
+  bonus.className='bonus';bonus.textContent='⭐ +1';$('program').append(bonus)
+ }
+ feedback('fail');assisted=true
+ if(error!==undefined){
+  const mismatch=code.findIndex((d,i)=>d!==l.solution[i])
+  problem=l.debug&&mismatch>=0?mismatch:error
+  render(-1,problem)
+  $('hero').classList.add('angry')
+  if(frames.length&&frames[frames.length-1].p%l.w>=l.w/2||!frames.length&&l.start%l.w>=l.w/2)$('hero').classList.add('flip')
+  $('msg').textContent='อุ๊ย! ทางนี้ไปไม่ได้'
+  $('instruction').textContent=l.debug&&problem<l.solution.length?'แตะช่องแดงเพื่อหมุน':'แตะช่องแดงเพื่อลบตั้งแต่ก้าวนี้'
+  point($('queue').children[problem])
+ }else{
+  render()
+  $('msg').innerHTML=stars?'ยังเหลือ '+star+' อีก '+stars+' ดวง':'อีกนิดเดียว ไปที่ '+flag
+ }
  }
 }
-function popup(html){
- $('dialog').innerHTML='<div class="row" style="justify-content:flex-end"><button class="icon" id="close" aria-label="ปิด">✕</button></div>'+html
+function popup(html,closable=true){
+ $('dialog').scrollTop=0
+ $('dialog').innerHTML=(closable?'<div class="row" style="justify-content:flex-end"><button class="icon" id="close" aria-label="ปิด">✕</button></div>':'')+html
  $('overlay').hidden=false
- $('close').onclick=()=>{$('overlay').hidden=true;reset()}
+ if(closable)$('close').onclick=()=>{$('overlay').hidden=true;reset()}
 }
-function choose(){
+function choose(world=l.world){
  if(busy)reset()
- popup(worlds.map((name,j)=>'<p>'+name+' • '+['4–5','6–7','8–10'][j]+' ปี</p><div class="grid">'+Array.from({length:6},(_,k)=>{
- const i=j*6+k
- return '<button value="'+i+'" class="'+(done.includes(i)?'done':'')+'">'+(i+1)+'</button>'
- }).join('')+'</div>').join('')+'<p class="small">สีเขียวคือด่านที่ผ่านแล้ว</p>')
+ const tabs=worlds.map((name,j)=>'<button class="'+(world===j?'done':'')+'" data-world="'+j+'">'+['🌱','🌳','🌊'][j]+' '+['4–5','6–7','8–10'][j]+'</button>').join('')
+ popup('<div class="row tabs">'+tabs+'</div><p>'+worlds[world]+'</p><div class="grid">'+Array.from({length:30},(_,k)=>{
+ const i=world*30+k
+ return '<button value="'+i+'" class="'+(done.includes(i)?'done ':'')+(i===index?'active':'')+'">'+(i+1)+'</button>'
+ }).join('')+'</div>')
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>choose(+b.dataset.world))
  document.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>start(+b.value))
 }
 function help(){
  if(busy)reset()
- popup('<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgyPSIuMjUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNjRmZmNmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGNiOGE1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnIHN0cm9rZT0iIzEwNDY1NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBmaWxsPSIjZmY4NjYwIiBkPSJNMzAgODRRMCA3NiAxNSA2N0wyOCA2MlE2IDM4IDM0IDQ1WiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik00MCA2NFEyNSA4MiAyOSA5MFExNyA5MiA3IDgyUS0xIDEwNyAzNiAxMDhRNDIgMTE5IDU3IDExMUw3MiAxMTBRMTAzIDExOSA5MCA5OUw4NiA3MFoiLz4KPGVsbGlwc2UgY3g9IjY1IiBjeT0iOTQiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZmZlZmE4IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZmlsbD0iI2ZmOTY2MiIgZD0iTTM0IDMxUTEwIC00IDUxIDIxTTgwIDIzUTExMiAtNiA5OCAzNiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3NlYSkiIGQ9Ik0yNCA1MVEyMyAxOCA2MSAxN1E5NiAxNSAxMDIgNDRDMTIwIDU0IDExMSA3OCA5MCA4MFE0OSA4NyAzMSA3MVExOSA2NSAyNCA1MVoiLz4KPHBhdGggZmlsbD0iI2JjZmY3MCIgZD0iTTYxIDIwUTM5IDIwIDQyIDVRNTkgMyA2MiAxNlE2NyAxIDg1IDVRODEgMjEgNjEgMjBaIi8+CjxwYXRoIGZpbGw9IiNmZmYxYjgiIHN0cm9rZT0ibm9uZSIgZD0iTTQ3IDY4UTQ4IDU0IDc5IDU1UTEwOCA1MiAxMDggNjJRMTA1IDgxIDcwIDc5UTQ5IDc5IDQ3IDY4Ii8+CjxnIGZpbGw9IiMxMDM2NDYiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNDgiIHJ4PSI3IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iOTEiIGN5PSI0NSIgcng9IjYiIHJ5PSI5Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSI1OSIgcj0iMiIvPjxjaXJjbGUgY3g9IjgxIiBjeT0iNTgiIHI9IjIiLz48L2c+CjxnIGZpbGw9IndoaXRlIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjUyIiBjeT0iNDQiIHI9IjMiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjQyIiByPSIyLjYiLz48cGF0aCBvcGFjaXR5PSIuNjIiIGQ9Ik0zMyAzN1EzNCAyNiA0OCAyNlE0NiAzMSAzMyAzNyIvPjwvZz4KPHBhdGggZmlsbD0iI2ZmNzI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNNjUgNjZRNzYgNjkgODggNjRRNzkgODQgNjUgNjZaIi8+CjxwYXRoIHN0cm9rZT0iI2ZmOTU4NSIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMzYgNTlsNSAxTTk4IDU1aDQiLz4KPHBhdGggZmlsbD0iIzIzZDZhZiIgZD0iTTM1IDgzcS0yIDIwIDE0IDExbC0zLTlNOTEgODZxMTQgMTIgMTUtN2wtOSAxIi8+CjwvZz48L3N2Zz4K"><h2>พาคาจูไปที่ธง</h2><p>แตะลูกศรเรียงกัน ทีละก้าว<br>เก็บดาวทุกดวง หลบก้อนหิน แล้วหยุดที่ธง</p><p>กด “เริ่มเดิน” เพื่อดูผล<br>ถ้าเดินติด ลองย้อนกลับแล้วเปลี่ยนลูกศร</p>'+(index>=12?'<p>ปุ่มสีชมพู ↻ 2 ให้เดินซ้ำ 2 ก้าวล่าสุดอีกครั้ง เช่น → ↓ ↻ 2 จะได้ → ↓ → ↓</p>':index>=9?'<p>แตะลูกศรในชุดคำสั่งเพื่อหมุนทีละตัว</p>':'<p>ลองเริ่มด้วย '+names[l.path[0]]+' 1 ก้าว</p>')+'<button class="go" id="ok">ลองเล่นเลย</button>')
- $('ok').onclick=$('close').onclick
+ popup(creature()+'<h2>พาคาจูไปที่ธง</h2><div class="demo">'+star+' ➜ '+flag+'</div><p>'+(l.world===2?'→ ↓ ↻ 2 = → ↓ → ↓':l.debug?'แตะลูกศรในช่องเพื่อหมุน':'แตะลูกศร แล้วกด ▶')+'</p><button class="go" id="ok">👆 ช่วยบอกทาง</button>')
+ $('ok').onclick=()=>{assisted=true;$('close').click()}
 }
-$('choose').onclick=choose;$('help').onclick=help
+$('choose').onclick=()=>choose();$('help').onclick=help
+$('program').onclick=()=>home()
 start(index)
+if(!pet.name)hatch()
+else greet()
 
 </script></html>
