@@ -12,3 +12,6 @@
 ตั้ง ANDROID_HOME แล้วรัน bash build.sh เพื่อสร้าง ../KajuCode.apk
 หากไม่กำหนด KEYSTORE และ STOREPASS จะสร้างกุญแจทดสอบใหม่ทุกครั้ง APK ที่เซ็นคนละกุญแจไม่สามารถติดตั้งทับกันได้
 แก้ page.html, scene.svg, hero.svg, engine.js และ game.js แล้วรัน python3 bundle.py เพื่อรวมไฟล์เว็บ ทดสอบด้วย node test.js
+
+## เพลงประกอบ
+ด่าน 1–12 ใช้ kaju_gameplay_loop.ogg และด่าน 13–18 ใช้ kaju_gameplay_loop_alt_cove.ogg เพลงเริ่มหลังแตะหน้าจอครั้งแรกและปุ่มเสียงควบคุมทั้งเพลงและเสียงเกม เพลงหยุดเมื่อออกจากหน้าเกม ไฟล์เพลงต้องอยู่ข้าง assets/index.html

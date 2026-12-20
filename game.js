@@ -12,6 +12,23 @@ const worlds=['เกาะก้าวแรก','ป่าชวนคิด',
 let index=0,l,code=[],done=[],busy=false,token=0,sound=true,ctx
 try{const data=JSON.parse(localStorage.kaju);index=data.index;done=data.done;sound=data.sound}catch{}
 function save(){try{localStorage.kaju=JSON.stringify({index,done,sound})}catch{}}
+const music=new Audio()
+music.loop=true
+music.volume=0.28
+music.preload='auto'
+let audioUnlocked=false
+let appPaused=false
+function setAppPaused(paused){appPaused=paused;syncMusic()}
+let musicTrack=''
+function syncMusic(){
+ const track=index>=12?'kaju_gameplay_loop_alt_cove.ogg':'kaju_gameplay_loop.ogg'
+ if(track!==musicTrack){music.pause();music.src=track;musicTrack=track}
+ if(sound&&audioUnlocked&&!document.hidden&&!appPaused)music.play().catch(()=>{})
+ else music.pause()
+}
+document.addEventListener('pointerdown',()=>{audioUnlocked=true;syncMusic()},{capture:true})
+document.addEventListener('keydown',()=>{audioUnlocked=true;syncMusic()},{capture:true})
+document.addEventListener('visibilitychange',syncMusic)
 function tone(hz){
  if(!sound)return
  try{
@@ -27,7 +44,7 @@ function soundIcon(){
  $('sound').innerHTML=icon('M10 39H28L52 18V82L28 61H10Z'+(sound?'M68 34Q80 50 68 66M81 21Q102 50 81 79':'M68 38L91 62M68 62L91 38'))
  $('sound').setAttribute('aria-pressed',sound)
 }
-$('sound').onclick=()=>{sound=!sound;soundIcon();save();tone(600)}
+$('sound').onclick=()=>{sound=!sound;soundIcon();save();syncMusic();tone(600)}
 soundIcon()
 $('program').innerHTML=icon('M32 22L7 50L32 78M68 22L93 50L68 78M58 12L42 88')+'ชุดคำสั่ง'
 $('undo').innerHTML=icon('M35 17L9 43L35 68M10 43H64Q92 43 89 66Q86 83 66 83')+'ย้อนกลับ'
@@ -64,7 +81,7 @@ function render(active=-1,bad=-1){
  for(const b of $('loops').children)b.disabled=busy||code.length>=l.limit||expand(code).length<+b.value
 }
 function start(i){
- index=i;l=level(i);code=[];save()
+ index=i;l=level(i);code=[];save();syncMusic()
  $('overlay').hidden=true
  $('choose').innerHTML=icon('M12 12H40V40H12ZM60 12H88V40H60ZM12 60H40V88H12ZM60 60H88V88H60Z')+' ด่าน '+(i+1)+' ▾'
  $('loops').innerHTML=''

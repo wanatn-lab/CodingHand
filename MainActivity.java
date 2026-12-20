@@ -23,7 +23,7 @@ public final class MainActivity extends Activity {
         setContentView(game);
         game.loadUrl("file:///android_asset/index.html");
     }
-    @Override protected void onPause() { game.onPause(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); game.onResume(); }
+    @Override protected void onPause() { game.evaluateJavascript("setAppPaused(true)", null); game.onPause(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); game.onResume(); game.evaluateJavascript("typeof setAppPaused === 'function' && setAppPaused(false)", null); }
     @Override protected void onDestroy() { game.destroy(); super.onDestroy(); }
 }
